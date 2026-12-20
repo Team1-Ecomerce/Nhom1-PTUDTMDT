@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Tài khoản khách hàng — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <header class="page-head"><span class="eyebrow"><i></i> Không gian khách hàng</span><h1>Tài khoản E-PACK</h1><p>Quản lý thông tin, đơn hàng, sản phẩm yêu thích và logo đã tải lên.</p></header>
+    <div class="account-layout">
+      <nav class="panel account-tabs" aria-label="Mục tài khoản">
+        <button type="button" data-account-tab="profile" aria-selected="true">Thông tin cá nhân</button>
+        <button type="button" data-account-tab="orders" aria-selected="false">Quản lý đơn hàng</button>
+        <button type="button" data-account-tab="saved" aria-selected="false">Đã xem &amp; Wishlist</button>
+        <button type="button" data-account-tab="designs" aria-selected="false">Thư viện Logo/Mẫu</button>
+      </nav>
+      <div>
+        <section class="panel account-panel" id="account-profile">
+          <div class="section-head"><div><h2 style="font-size:20px">Thông tin cá nhân</h2><p>Cập nhật thông tin liên hệ cho yêu cầu báo giá.</p></div></div>
+          <form id="profileForm" class="form-grid">
+            <label class="field"><span>Họ tên</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+            <label class="field"><span>Số điện thoại</span><input name="phone" autocomplete="tel"></label>
+            <label class="field"><span>Thương hiệu / doanh nghiệp</span><input name="business" autocomplete="organization"></label>
+            <label class="field" style="grid-column:1/-1"><span>Địa chỉ nhận hàng</span><input name="address" autocomplete="street-address"></label>
+            <button class="btn btn-primary" type="submit">Lưu thông tin</button>
+          </form>
+        </section>
+        <section class="panel account-panel" id="account-orders" hidden>
+          <div class="section-head"><div><h2 style="font-size:20px">Quản lý đơn hàng</h2><p>Theo dõi tiến độ yêu cầu bao bì từ lúc báo giá đến khi hoàn thành.</p></div></div>
+          <div class="pill-row" id="orderFilters" style="margin-bottom:13px"></div>
+          <div id="orderList" class="form-stack"></div>
+        </section>
+        <section class="panel account-panel" id="account-saved" hidden>
+          <div class="section-head"><div><h2 style="font-size:20px">Sản phẩm đã xem</h2><p>Các mẫu bạn vừa xem và danh sách yêu thích.</p></div></div>
+          <h3 style="font:600 12px 'Be Vietnam Pro',Arial,sans-serif">Đã xem gần đây</h3><div class="product-grid" id="viewedProducts"></div>
+          <hr class="divider"><h3 style="font:600 12px 'Be Vietnam Pro',Arial,sans-serif">Wishlist</h3><div class="product-grid" id="wishlistProducts"></div>
+        </section>
+        <section class="panel account-panel" id="account-designs" hidden>
+          <div class="section-head"><div><h2 style="font-size:20px">Thư viện Logo/Mẫu đã thiết kế</h2><p>Logo tải lên và các mẫu cấu hình được lưu trong trình duyệt này.</p></div></div>
+          <div class="product-grid" id="logoLibrary"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/store.js"></script><script src="js/app.js"></script>
+  <script>
+    (function(){
+      const store=window.EPackStore,ui=window.EPackUI;
+      const $=id=>document.getElementById(id);
+      const filterStatuses=['Tất cả','Chờ báo giá','Đang sản xuất','Đang giao','Hoàn thành'];
+      let activeStatus='Tất cả';
+      const profile=store.getProfile();
+      const form=$('profileForm');
+      Object.entries(profile).forEach(([key,value])=>{if(form.elements[key])form.elements[key].value=value||'';});
+
+      document.querySelectorAll('[data-account-tab]').forEach(button=>button.addEventListener('click',()=>{
+        document.querySelectorAll('[data-account-tab]').forEach(tab=>tab.setAttribute('aria-selected',String(tab===button)));
+        document.querySelectorAll('.account-panel').forEach(panel=>panel.hidden=panel.id!==`account-${button.dataset.accountTab}`);
+        if(button.dataset.accountTab==='orders')renderOrders();
+        if(button.dataset.accountTab==='saved')renderSaved();
+        if(button.dataset.accountTab==='designs')renderLogos();
+      }));
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        store.saveProfile(Object.fromEntries(new FormData(form).entries()));
+        ui.toast('Thông tin cá nhân đã được lưu.');
+      });
+
+      function renderOrders(){
+        $('orderFilters').innerHTML=filterStatuses.map(status=>`<button class="btn ${activeStatus===status?'btn-primary':'btn-quiet'} btn-small" type="button" data-order-status="${ui.escape(status)}">${ui.escape(status)}</button>`).join('');
+        const orders=store.getOrders().filter(order=>activeStatus==='Tất cả'||order.status===activeStatus);
+        $('orderList').innerHTML=orders.map(order=>`<article class="order-card">
+          <div class="order-top"><strong>${ui.escape(order.id)}</strong><span class="status" data-status="${ui.escape(order.status)}">${ui.escape(order.status)}</span></div>
+          <p class="muted small" style="margin:5px 0">${ui.escape(order.createdAt||'')} · ${ui.money(order.total)}</p>
+          ${(order.items||[]).map(item=>{const product=store.getProduct(item.productId);return `<p class="small" style="margin:3px 0">${ui.escape(product?product.name:'Mẫu bao bì')} × ${Number(item.quantity).toLocaleString('vi-VN')} ${item.config&&item.config.logoName?`· Logo: ${ui.escape(item.config.logoName)}`:''}</p>`;}).join('')}
+        </article>`).join('')||'<div class="empty-state">Chưa có đơn hàng ở trạng thái này.</div>';
+      }
+      $('orderFilters').addEventListener('click',event=>{
+        const button=event.target.closest('[data-order-status]');
+        if(button){activeStatus=button.dataset.orderStatus;renderOrders();}
+      });
+
+      function renderSaved(){
+        const products=store.getProducts();
+        const viewed=store.getViewed().map(id=>products.find(product=>product.id===id)).filter(Boolean);
+        const wishlist=store.getWishlist().map(id=>products.find(product=>product.id===id)).filter(Boolean);
+        $('viewedProducts').innerHTML=viewed.map(ui.productCard).join('')||'<div class="empty-state">Mẫu bạn xem sẽ được lưu tại đây.</div>';
+        $('wishlistProducts').innerHTML=wishlist.map(ui.productCard).join('')||'<div class="empty-state">Nhấn biểu tượng tim trên mẫu để lưu vào Wishlist.</div>';
+      }
+      function renderLogos(){
+        const logos=store.getLogos();
+        const designs=store.getDesigns();
+        const logoCards=logos.map(logo=>`<article class="panel">
+          ${logo.data?`<img src="${ui.escape(logo.data)}" alt="Logo ${ui.escape(logo.name)}" style="width:100%;height:100px;object-fit:contain;background:#F8FAFC;border-radius:8px">`:'<div class="empty-state">Logo cần PNG/SVG để xem trước</div>'}
+          <strong style="display:block;margin-top:8px;font-size:10px">${ui.escape(logo.name)}</strong>
+          <span class="muted small">${ui.escape(logo.createdAt||'')} · ${ui.escape((store.getProduct(logo.productId)||{}).name||'Mẫu bao bì')}</span>
+        </article>`);
+        const designCards=designs.map(design=>{
+          const product=store.getProduct(design.productId);
+          if(!product)return '';
+          const config=design.config||{};
+          return `<article class="panel">
+            <img src="${ui.escape(product.image)}" alt="${ui.escape(design.name)}" style="width:100%;height:100px;object-fit:cover;border-radius:8px">
+            <strong style="display:block;margin-top:8px;font-size:10px">${ui.escape(design.name)}</strong>
+            <span class="muted small">${ui.escape(config.dimensions.join(' × '))} mm · ${ui.escape(config.material)} · ${ui.escape(config.quantity)} sp</span>
+            <button type="button" class="btn btn-outline btn-small" style="width:100%;margin-top:9px" data-view-product="${ui.escape(product.id)}">Mở lại mẫu</button>
+          </article>`;
+        });
+        $('logoLibrary').innerHTML=[...designCards,...logoCards].join('')||'<div class="empty-state">Logo và mẫu đã thiết kế sẽ xuất hiện tại đây.</div>';
+      }
+      window.addEventListener('epack:store-change',event=>{
+        if(!event.detail)return;
+        if(event.detail.key==='orders'&&!$('account-orders').hidden)renderOrders();
+        if(event.detail.key==='wishlist'&&!$('account-saved').hidden)renderSaved();
+        if(['logos','designs'].includes(event.detail.key)&&!$('account-designs').hidden)renderLogos();
+      });
+      renderOrders();renderSaved();renderLogos();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f8e9">
+  <title>Dashboard xưởng đối tác — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-dashboard-role="supplier">
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <header class="page-head dashboard-heading">
+      <div><span class="eyebrow"><i></i> Cổng xưởng đối tác</span><h1>Xưởng In Tân Bình</h1><p>Quản lý RFQ mới, đơn hàng trúng thầu và hồ sơ năng lực xưởng.</p></div>
+      <span class="supplier-verified">✓ Đối tác đã xác minh</span>
+    </header>
+    <div class="dashboard-layout">
+      <nav class="panel dashboard-tabs" aria-label="Quản lý xưởng">
+        <button type="button" data-dashboard-tab="rfqs" aria-selected="true">⌕ Sàn yêu cầu báo giá</button>
+        <button type="button" data-dashboard-tab="orders" aria-selected="false">▣ Đơn hàng trúng thầu</button>
+        <button type="button" data-dashboard-tab="profile" aria-selected="false">⚙ Hồ sơ năng lực xưởng</button>
+      </nav>
+      <div class="dashboard-content">
+        <section class="panel dashboard-panel" id="supplier-rfqs">
+          <div class="section-head"><div><h2>RFQ mới từ khách hàng</h2><p>Gửi báo giá cạnh tranh cho các yêu cầu phù hợp năng lực.</p></div><span class="badge" id="supplierRfqCount"></span></div>
+          <div id="supplierRfqList" class="dashboard-card-list"></div>
+        </section>
+        <section class="panel dashboard-panel" id="supplier-orders" hidden>
+          <div class="section-head"><div><h2>Đơn hàng trúng thầu</h2><p>Cập nhật tiến độ để khách hàng theo dõi.</p></div></div>
+          <div id="supplierOrderList" class="dashboard-card-list"></div>
+        </section>
+        <section class="panel dashboard-panel" id="supplier-profile" hidden>
+          <div class="section-head"><div><h2>Hồ sơ năng lực xưởng</h2><p>Thông tin mock về năng lực sản xuất và thiết bị.</p></div></div>
+          <form id="supplierProfileForm" class="form-grid">
+            <label class="field"><span>Tên xưởng</span><input name="name" value="Xưởng In Tân Bình" required></label>
+            <label class="field"><span>Công suất tối đa / tháng</span><input name="monthlyCapacity" type="number" min="1" value="50000" required></label>
+            <label class="field"><span>Dòng sản phẩm thế mạnh</span><input name="strengths" value="Hộp giấy, Túi giấy" required></label>
+            <label class="field"><span>Máy móc</span><input name="machines" value="Máy in Offset, Máy in Kỹ thuật số" required></label>
+            <label class="field" style="grid-column:1/-1"><span>Ghi chú năng lực</span><textarea name="notes">Nhận in offset số lượng lớn, hỗ trợ in mẫu và kiểm màu.</textarea></label>
+            <button class="btn btn-primary" type="submit">Lưu cài đặt</button>
+            <p class="muted small" id="supplierProfileSaved" role="status" hidden>Hồ sơ năng lực đã được lưu.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog class="modal" id="bidDialog" aria-labelledby="bidDialogTitle">
+    <form id="bidForm">
+      <div class="modal-head"><h2 id="bidDialogTitle">Gửi báo giá</h2><button class="icon-button" id="closeBidDialog" type="button" aria-label="Đóng">✕</button></div>
+      <div class="modal-body form-stack">
+        <input type="hidden" name="rfqId">
+        <p class="muted small" id="bidProductName"></p>
+        <label class="field"><span>Đơn giá / sản phẩm (VNĐ)</span><input name="unitPrice" type="number" min="1" required></label>
+        <label class="field"><span>Số ngày sản xuất dự kiến</span><input name="leadTimeDays" type="number" min="1" required></label>
+        <label class="field"><span>Ghi chú năng lực</span><textarea name="notes" placeholder="Máy móc, quy cách, hỗ trợ mẫu..."></textarea></label>
+        <button class="btn btn-primary" type="submit">Gửi báo giá</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/store.js"></script><script src="js/app.js"></script><script src="js/apiService.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>

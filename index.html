@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>E-PACK — Marketplace bao bì giấy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow"><i></i> Nền tảng bao bì theo yêu cầu</span>
+          <div class="hero-slides" id="heroSlides">
+            <article class="hero-slide">
+              <h1>Thiết kế bao bì thương hiệu, <span>nhận giá từ xưởng</span></h1>
+              <p class="hero-copy">Chọn cấu trúc phù hợp, tùy chỉnh kích thước và xem giá dự kiến cho hộp, túi, tube giấy và nhãn in.</p>
+              <div class="hero-actions"><a class="btn btn-primary" href="category.html">Khám phá thư viện mẫu →</a><a class="btn btn-outline" href="product-detail.html?id=box-1&amp;studio=1">Thiết kế từ đầu &amp; Dán Logo</a></div>
+            </article>
+            <article class="hero-slide" hidden>
+              <h1>Ưu đãi cho đơn bao bì <span>đầu tiên của bạn</span></h1>
+              <p class="hero-copy">Dùng mã EPACK10 để giảm 10% đơn hàng. Tùy chỉnh thông số và gửi yêu cầu cho xưởng ngay hôm nay.</p>
+              <div class="hero-actions"><a class="btn btn-primary" href="category.html">Chọn mẫu nhận ưu đãi →</a><a class="btn btn-outline" href="checkout.html">Xem giỏ hàng</a></div>
+            </article>
+            <article class="hero-slide" hidden>
+              <h1>Logo của bạn, bao bì <span>đúng chất thương hiệu</span></h1>
+              <p class="hero-copy">Tải logo PNG hoặc SVG lên mẫu, thử chất liệu và quy cách trước khi nhận báo giá từ xưởng đối tác.</p>
+              <div class="hero-actions"><a class="btn btn-primary" href="product-detail.html?id=bag-2">Tải logo lên mẫu →</a><a class="btn btn-outline" href="category.html?category=bag">Xem túi giấy</a></div>
+            </article>
+          </div>
+          <div class="slider-dots" id="sliderDots" aria-label="Chọn banner">
+            <button type="button" aria-label="Banner 1" aria-current="true"></button>
+            <button type="button" aria-label="Banner 2" aria-current="false"></button>
+            <button type="button" aria-label="Banner 3" aria-current="false"></button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="img/packaging-hero.jpg" alt="Bộ sưu tập bao bì giấy E-PACK">
+          <div class="hero-note"><b>✓ Xưởng đối tác phù hợp</b><span>So sánh năng lực &amp; báo giá minh bạch</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="flash-sale">
+      <div class="flash-strip">
+        <div>
+          <span class="eyebrow"><i></i> Ưu đãi giới hạn</span>
+          <h2 style="margin:9px 0 0;font-size:23px">Flash Sale bao bì</h2>
+          <p class="muted small" style="margin:3px 0">Chọn mẫu ưu đãi, đặt theo số lượng phù hợp.</p>
+          <div class="countdown" id="countdown" aria-label="Thời gian ưu đãi còn lại"><span>00</span><span>00</span><span>00</span><span>00</span></div>
+        </div>
+        <div class="flash-products" id="flashProducts"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="featured">
+      <div class="section-head">
+        <div><h2>Sản phẩm nổi bật</h2><p>Mẫu bao bì được khách hàng quan tâm và tùy chỉnh nhiều.</p></div>
+        <a class="btn btn-outline btn-small" href="category.html">Xem tất cả 16 mẫu →</a>
+      </div>
+      <div class="product-grid" id="featuredProducts"></div>
+    </section>
+
+    <section class="section" style="background:#F1FBF6;border-block:1px solid #DDF5E8">
+      <div class="wrap">
+        <div class="section-head"><div><h2>Chọn đúng dòng bao bì</h2><p>Thư viện cấu trúc cho nhiều nhu cầu đóng gói.</p></div></div>
+        <div class="category-tiles">
+          <a class="panel" href="category.html?category=box"><span class="product-tag">HỘP GIẤY</span><h3 style="margin:12px 0 4px;font-size:17px">Hộp giấy</h3><span class="muted small">Nắp gài, âm dương, bao diêm, quai xách</span></a>
+          <a class="panel" href="category.html?category=bag"><span class="product-tag">TÚI GIẤY</span><h3 style="margin:12px 0 4px;font-size:17px">Túi giấy</h3><span class="muted small">Nhiều kiểu quai, đáy dẹp, cửa sổ</span></a>
+          <a class="panel" href="category.html?category=tube"><span class="product-tag">TUBE GIẤY</span><h3 style="margin:12px 0 4px;font-size:17px">Tube giấy</h3><span class="muted small">Nắp thiếc, nắp giấy, Kraft</span></a>
+          <a class="panel" href="category.html?category=label"><span class="product-tag">NHÃN IN</span><h3 style="margin:12px 0 4px;font-size:17px">Nhãn in</h3><span class="muted small">Decal cuộn, tem rời, nhãn niêm phong</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:20px;background:#064E3B;color:#fff;padding:27px">
+        <div><h2 style="margin-bottom:5px;font-size:25px">Bạn đã có ý tưởng bao bì?</h2><p style="margin:0;color:#D1FAE5;font-size:11px">Tải logo, tùy chỉnh kích thước và bắt đầu nhận báo giá.</p></div>
+        <a class="btn btn-primary" href="product-detail.html?id=box-1&amp;studio=1">Thiết kế từ đầu →</a>
+      </div>
+    </section>
+  </main>
+  <div id="siteFooter"></div>
+  <div id="aiWidget"></div>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function(){
+      const store=window.EPackStore,ui=window.EPackUI;
+      const featured=document.getElementById('featuredProducts');
+      const flash=document.getElementById('flashProducts');
+      function render(){
+        const products=store.getProducts().filter(product=>product.active!==false);
+        featured.innerHTML=products.slice().sort((a,b)=>b.sold-a.sold).slice(0,8).map(ui.productCard).join('')||'<div class="empty-state">Chưa có sản phẩm nào được đăng bán.</div>';
+        flash.innerHTML=products.slice().sort((a,b)=>b.discount-a.discount).slice(0,4).map(ui.productCard).join('')||'<div class="empty-state">Ưu đãi mới sẽ sớm được cập nhật.</div>';
+      }
+      const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('#sliderDots button')];
+      let active=0;
+      function showSlide(index){active=index;slides.forEach((slide,i)=>slide.hidden=i!==active);dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===active)));}
+      dots.forEach((dot,index)=>dot.addEventListener('click',()=>showSlide(index)));
+      window.setInterval(()=>showSlide((active+1)%slides.length),6000);
+      const end=Date.now()+5*60*60*1000;
+      function countdown(){
+        const remaining=Math.max(0,end-Date.now());
+        const values=[Math.floor(remaining/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000),Math.floor(remaining%1000/10)];
+        document.querySelectorAll('#countdown span').forEach((node,index)=>node.textContent=String(values[index]).padStart(2,'0'));
+      }
+      countdown();window.setInterval(countdown,1000);render();
+      window.addEventListener('epack:store-change',event=>{if(!event.detail||event.detail.key==='products')render();});
+    })();
+  </script>
+</body>
+</html>

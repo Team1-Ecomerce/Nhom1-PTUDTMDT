@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Tìm kiếm bao bì — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <header class="page-head"><span class="eyebrow"><i></i> Thư viện sản phẩm</span><h1>Tìm mẫu bao bì phù hợp</h1><p>Tìm kiếm và lọc theo kiểu dáng, chất liệu, gia công và ngân sách.</p></header>
+    <div class="category-layout">
+      <aside class="filter-sidebar" aria-label="Bộ lọc sản phẩm">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:600 14px 'Be Vietnam Pro',Arial,sans-serif">Bộ lọc</h2><button class="btn btn-quiet btn-small" id="clearFilters" type="button">Xóa lọc</button></div>
+        <div class="filter-block">
+          <h3>Danh mục &amp; kiểu dáng</h3>
+          <div class="filter-options" id="categoryFilters"></div>
+        </div>
+        <div class="filter-block"><h3>Chất liệu</h3><div class="filter-options" id="materialFilters"></div></div>
+        <div class="filter-block"><h3>Gia công</h3><div class="filter-options" id="finishFilters"></div></div>
+        <div class="filter-block"><h3>Định lượng (GSM)</h3><div class="filter-options" id="gsmFilters"></div></div>
+        <div class="filter-block">
+          <h3>Khoảng giá tham khảo</h3>
+          <label class="field-label" for="priceRange">Tối đa: <strong id="priceRangeLabel"></strong></label>
+          <input id="priceRange" type="range" min="250" max="20000" step="250" value="20000" style="width:100%;accent-color:#10B981">
+          <div style="display:flex;justify-content:space-between;color:#94A3B8;font-size:9px"><span>250đ/sp</span><span>20.000đ/sp</span></div>
+        </div>
+      </aside>
+      <section>
+        <div class="search-sort">
+          <label class="field"><span class="field-label">Tìm kiếm bao bì</span><input id="searchInput" type="search" placeholder="Tên mẫu, kiểu dáng, chất liệu..."></label>
+          <label class="field"><span class="field-label">Sắp xếp</span><select id="sortSelect"><option value="popular">Phổ biến nhất</option><option value="sales">Bán chạy</option><option value="price">Giá thấp đến cao</option><option value="discount">Giảm giá nhiều</option></select></label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="muted small" id="resultCount" aria-live="polite"></span><span class="badge">4 nhóm · 16 cấu trúc</span></div>
+        <div class="product-grid" id="categoryProducts"></div>
+      </section>
+    </div>
+  </main>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/store.js"></script><script src="js/app.js"></script>
+  <script>
+    (function(){
+      const store=window.EPackStore,ui=window.EPackUI;
+      const categories=store.getCategories();
+      const categoryFilters=document.getElementById('categoryFilters');
+      const materialFilters=document.getElementById('materialFilters');
+      const finishFilters=document.getElementById('finishFilters');
+      const gsmFilters=document.getElementById('gsmFilters');
+      const grid=document.getElementById('categoryProducts');
+      function checkbox(name,value,label,checked=false){
+        return `<label class="check-row"><input type="checkbox" name="${name}" value="${ui.escape(value)}" ${checked?'checked':''}><span>${ui.escape(label)}</span></label>`;
+      }
+      categoryFilters.innerHTML=categories.map(category=>`
+        <details open style="margin-bottom:5px">
+          <summary style="margin-bottom:6px;color:#334155;font-size:10px;font-weight:600;cursor:pointer">${ui.escape(category.name)}</summary>
+          ${checkbox('category',category.key,category.name)}
+          ${category.styles.map(style=>checkbox('style',style,style)).join('')}
+        </details>`).join('');
+      const materials=[...new Set(categories.flatMap(category=>category.materials))];
+      materialFilters.innerHTML=materials.map(material=>checkbox('material',material,material)).join('');
+      finishFilters.innerHTML=['Cán mờ','Cán bóng','Ép kim','Phủ UV'].map(finish=>checkbox('finish',finish,finish)).join('');
+      gsmFilters.innerHTML=[['under150','<150gsm'],['mid','150-250gsm'],['over300','>300gsm']].map(([value,label])=>checkbox('gsm',value,label)).join('');
+
+      const params=new URLSearchParams(location.search);
+      const initialCategory=params.get('category');
+      if(initialCategory)categoryFilters.querySelector(`input[name="category"][value="${CSS.escape(initialCategory)}"]`)?.click();
+
+      function selected(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input=>input.value);}
+      function matchesGsm(product,selection){
+        if(!selection.length)return true;
+        return selection.some(value=>value==='under150'&&product.gsm<150||value==='mid'&&product.gsm>=150&&product.gsm<=250||value==='over300'&&product.gsm>300);
+      }
+      function render(){
+        const all=store.getProducts().filter(product=>product.active!==false);
+        const query=document.getElementById('searchInput').value.trim().toLocaleLowerCase('vi');
+        const maxPrice=Number(document.getElementById('priceRange').value);
+        document.getElementById('priceRangeLabel').textContent=ui.money(maxPrice);
+        let products=all.filter(product=>{
+          const text=`${product.name} ${product.categoryName} ${product.style} ${product.material} ${product.description}`.toLocaleLowerCase('vi');
+          return(!query||text.includes(query))&&(!selected('category').length||selected('category').includes(product.category))&&(!selected('style').length||selected('style').includes(product.style))&&(!selected('material').length||selected('material').includes(product.material))&&(!selected('finish').length||selected('finish').includes(product.finish))&&matchesGsm(product,selected('gsm'))&&product.price<=maxPrice;
+        });
+        const sort=document.getElementById('sortSelect').value;
+        if(sort==='sales')products.sort((a,b)=>b.sold-a.sold);
+        else if(sort==='price')products.sort((a,b)=>a.price-b.price);
+        else if(sort==='discount')products.sort((a,b)=>b.discount-a.discount);
+        else products.sort((a,b)=>b.rating-a.rating||b.sold-a.sold);
+        grid.innerHTML=products.map(ui.productCard).join('')||'<div class="empty-state">Không tìm thấy mẫu phù hợp. Hãy thử thay đổi bộ lọc.</div>';
+        document.getElementById('resultCount').textContent=`Hiển thị ${products.length} / ${all.length} sản phẩm`;
+      }
+      document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(input=>input.addEventListener('change',render));
+      document.getElementById('searchInput').addEventListener('input',render);
+      document.getElementById('sortSelect').addEventListener('change',render);
+      document.getElementById('priceRange').addEventListener('input',render);
+      document.getElementById('clearFilters').addEventListener('click',()=>{
+        document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(input=>input.checked=false);
+        document.getElementById('searchInput').value='';
+        document.getElementById('priceRange').value='20000';
+        document.getElementById('sortSelect').value='popular';
+        render();
+      });
+      window.addEventListener('epack:store-change',event=>{if(event.detail&&event.detail.key==='products')render();});
+      render();
+    })();
+  </script>
+</body>
+</html>

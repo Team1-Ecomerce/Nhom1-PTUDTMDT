@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Quản trị E-PACK — Marketplace bao bì</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <header class="page-head"><span class="eyebrow"><i></i> E-PACK Marketplace</span><h1>Quản trị hệ thống</h1><p>Tổng quan hoạt động và cập nhật trực tiếp sản phẩm, đơn hàng, voucher.</p></header>
+    <nav class="pill-row" style="margin-bottom:16px" aria-label="Đi tới mục quản trị"><a class="btn btn-quiet btn-small" href="#dashboard">Tổng quan</a><a class="btn btn-quiet btn-small" href="#products">Sản phẩm</a><a class="btn btn-quiet btn-small" href="#orders">Đơn hàng</a><a class="btn btn-quiet btn-small" href="#vouchers">Voucher</a></nav>
+    <section id="dashboard" class="section" style="padding-top:0">
+      <div class="dashboard-kpis">
+        <article class="kpi"><span>Doanh thu tháng</span><strong id="kpiRevenue"></strong><small class="muted">Từ đơn đã hoàn thành</small></article>
+        <article class="kpi"><span>Tổng đơn hàng</span><strong id="kpiOrders"></strong><small class="muted">Toàn bộ trạng thái</small></article>
+        <article class="kpi"><span>Sản phẩm bán chạy nhất</span><strong id="kpiBest" style="font:600 15px 'Be Vietnam Pro',Arial,sans-serif"></strong><small class="muted" id="kpiBestCount"></small></article>
+        <article class="kpi"><span>Tỷ lệ hoàn thành</span><strong id="kpiCompletion"></strong><small class="muted">Đơn hàng hoàn tất</small></article>
+      </div>
+      <div class="admin-grid" style="margin-top:14px">
+        <section class="panel"><div class="section-head"><div><h2 style="font:600 14px 'Be Vietnam Pro',Arial,sans-serif">Giá trị đơn theo tháng</h2><p>Giá trị đơn hàng trong 6 tháng gần nhất.</p></div></div><div class="bar-chart" id="revenueChart" role="img" aria-label="Biểu đồ giá trị đơn theo tháng"></div></section>
+        <section class="panel"><div class="section-head"><div><h2 style="font:600 14px 'Be Vietnam Pro',Arial,sans-serif">Trạng thái đơn hàng</h2><p>Phân bổ theo tiến độ hiện tại.</p></div></div><div class="order-bars" id="statusChart"></div></section>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head"><div><h2>Sản phẩm &amp; danh mục</h2><p>Thay đổi tại đây sẽ đồng bộ tới trang khách hàng qua localStorage.</p></div><button class="btn btn-primary" id="addProduct" type="button">＋ Thêm sản phẩm</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Sản phẩm</th><th>Danh mục / Kiểu dáng</th><th>Chất liệu</th><th>Giá / giảm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="productRows"></tbody></table></div>
+    </section>
+
+    <section class="section" id="orders">
+      <div class="section-head"><div><h2>Quản lý đơn hàng</h2><p>Cập nhật trạng thái để khách hàng theo dõi trong tài khoản.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng dự kiến</th><th>Ngày tạo</th><th>Trạng thái</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+    </section>
+
+    <section class="section" id="vouchers">
+      <div class="section-head"><div><h2>Quản lý khuyến mãi</h2><p>Tạo mã giảm giá và bật/tắt mã hiện có.</p></div></div>
+      <div class="admin-grid">
+        <form class="panel form-grid" id="voucherForm">
+          <label class="field"><span>Mã voucher</span><input id="voucherCode" required pattern="[A-Za-z0-9]{3,20}" placeholder="VD: EPACK10"></label>
+          <label class="field"><span>Loại ưu đãi</span><select id="voucherType"><option value="percent">Phần trăm (%)</option><option value="fixed">Số tiền (đ)</option></select></label>
+          <label class="field"><span>Giá trị</span><input id="voucherValue" type="number" min="1" required></label>
+          <div class="field" style="align-self:end"><button class="btn btn-primary" type="submit">＋ Tạo voucher</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Mã</th><th>Ưu đãi</th><th>Trạng thái</th><th></th></tr></thead><tbody id="voucherRows"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <dialog class="modal" id="productDialog">
+    <div class="modal-head"><h2 id="productDialogTitle">Thêm sản phẩm</h2><button class="icon-button" id="closeProductDialog" type="button" aria-label="Đóng">✕</button></div>
+    <div class="modal-body">
+      <form class="form-stack" id="productForm">
+        <input id="productId" type="hidden">
+        <div class="form-grid">
+          <label class="field" style="grid-column:1/-1"><span>Tên sản phẩm</span><input id="productName" required></label>
+          <label class="field"><span>Danh mục</span><select id="productCategory"><option value="box">Hộp giấy</option><option value="bag">Túi giấy</option><option value="tube">Tube giấy</option><option value="label">Nhãn in</option></select></label>
+          <label class="field"><span>Kiểu dáng</span><input id="productStyle" required></label>
+          <label class="field"><span>Chất liệu</span><select id="productMaterial"><option>Kraft</option><option>Ivory</option><option>Couche</option><option>Carton sóng</option><option>Decal nhựa</option></select></label>
+          <label class="field"><span>Gia công</span><select id="productFinish"><option>Cán mờ</option><option>Cán bóng</option><option>Ép kim</option><option>Phủ UV</option></select></label>
+          <label class="field"><span>Giá sau giảm (đ/sp)</span><input id="productPrice" type="number" min="1" required></label>
+          <label class="field"><span>Giảm giá (%)</span><input id="productDiscount" type="number" min="0" max="90" value="20" required></label>
+          <label class="field"><span>Định lượng (GSM)</span><input id="productGsm" type="number" min="40" max="600" value="250" required></label>
+          <label class="field"><span>Đang bán</span><select id="productActive"><option value="true">Có</option><option value="false">Ẩn</option></select></label>
+        </div>
+        <p class="muted small">Giá gốc được tính tự động từ giá sau giảm và phần trăm giảm.</p>
+        <button class="btn btn-primary" type="submit">Lưu sản phẩm</button>
+      </form>
+    </div>
+  </dialog>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/store.js"></script><script src="js/app.js"></script>
+  <script>
+    (function(){
+      const store=window.EPackStore,ui=window.EPackUI,$=id=>document.getElementById(id);
+      const statuses=['Chờ báo giá','Đang sản xuất','Đang giao','Hoàn thành'];
+      const productDialog=$('productDialog');
+      function renderDashboard(){
+        const orders=store.getOrders(),products=store.getProducts();
+        const month=new Date().toISOString().slice(0,7);
+        const completedThisMonth=orders.filter(order=>order.status==='Hoàn thành'&&String(order.createdAt).startsWith(month));
+        $('kpiRevenue').textContent=ui.money(completedThisMonth.reduce((sum,order)=>sum+Number(order.total||0),0));
+        $('kpiOrders').textContent=orders.length.toLocaleString('vi-VN');
+        const sold={};
+        orders.forEach(order=>(order.items||[]).forEach(item=>{sold[item.productId]=(sold[item.productId]||0)+Number(item.quantity||0);}));
+        const best=Object.entries(sold).sort((a,b)=>b[1]-a[1])[0];
+        const bestProduct=best&&products.find(product=>product.id===best[0]);
+        $('kpiBest').textContent=bestProduct?bestProduct.name:'Chưa có đơn';
+        $('kpiBestCount').textContent=best?`${best[1].toLocaleString('vi-VN')} sản phẩm trong đơn hàng`:'Dữ liệu sẽ cập nhật khi có đơn';
+        const complete=orders.filter(order=>order.status==='Hoàn thành').length;
+        $('kpiCompletion').textContent=`${orders.length?Math.round(complete/orders.length*100):0}%`;
+        const months=[];
+        const current=new Date();
+        for(let i=5;i>=0;i--){const date=new Date(current.getFullYear(),current.getMonth()-i,1);months.push({key:date.toISOString().slice(0,7),label:date.toLocaleDateString('vi-VN',{month:'short'})});}
+        const totals=months.map(monthEntry=>orders.filter(order=>String(order.createdAt).startsWith(monthEntry.key)).reduce((sum,order)=>sum+Number(order.total||0),0));
+        const max=Math.max(...totals,1);
+        $('revenueChart').innerHTML=months.map((monthEntry,index)=>`<div class="bar-item" title="${ui.escape(monthEntry.label)} · ${ui.money(totals[index])}"><strong class="small">${totals[index]?ui.money(totals[index]):''}</strong><i style="height:${Math.max(4,totals[index]/max*65)}%"></i><span>${ui.escape(monthEntry.label)}</span></div>`).join('');
+        $('statusChart').innerHTML=statuses.map(status=>{const count=orders.filter(order=>order.status===status).length;return `<div class="order-bar"><span>${ui.escape(status)}</span><div class="order-bar-track"><i style="width:${orders.length?count/orders.length*100:0}%"></i></div><b>${count}</b></div>`;}).join('');
+      }
+      function renderProducts(){
+        const products=store.getProducts();
+        $('productRows').innerHTML=products.map(product=>`<tr>
+          <td><strong>${ui.escape(product.name)}</strong><div class="muted small">${ui.escape(product.id)}</div></td>
+          <td>${ui.escape(product.categoryName)}<div class="muted small">${ui.escape(product.style)}</div></td>
+          <td>${ui.escape(product.material)}<div class="muted small">${Number(product.gsm)} gsm · ${ui.escape(product.finish)}</div></td>
+          <td><strong>${ui.money(product.price)}</strong><div class="muted small">−${Number(product.discount)}% · gốc ${ui.money(product.originalPrice)}</div></td>
+          <td><span class="status">${product.active===false?'Đang ẩn':'Đang bán'}</span></td>
+          <td><div class="admin-actions"><button class="btn btn-outline btn-small" type="button" data-edit-product="${ui.escape(product.id)}">Sửa</button><button class="btn btn-danger btn-small" type="button" data-delete-product="${ui.escape(product.id)}">Xóa</button></div></td>
+        </tr>`).join('')||'<tr><td colspan="6" class="muted">Chưa có sản phẩm.</td></tr>';
+      }
+      function renderOrders(){
+        $('orderRows').innerHTML=store.getOrders().map(order=>`<tr>
+          <td><strong>${ui.escape(order.id)}</strong></td><td>${ui.escape(order.customer||'Khách hàng')}<div class="muted small">${ui.escape(order.contact||'')}</div></td>
+          <td>${(order.items||[]).map(item=>{const product=store.getProduct(item.productId);return `${ui.escape(product?product.name:'Mẫu bao bì')} × ${Number(item.quantity).toLocaleString('vi-VN')}`;}).join('<br>')}</td>
+          <td>${ui.money(order.total)}</td><td>${ui.escape(order.createdAt||'')}</td>
+          <td><select class="input" style="min-width:135px" data-order-id="${ui.escape(order.id)}">${statuses.map(status=>`<option ${status===order.status?'selected':''}>${ui.escape(status)}</option>`).join('')}</select></td>
+        </tr>`).join('')||'<tr><td colspan="6" class="muted">Chưa có đơn hàng.</td></tr>';
+      }
+      function renderVouchers(){
+        $('voucherRows').innerHTML=store.getVouchers().map(voucher=>`<tr>
+          <td><strong>${ui.escape(voucher.code)}</strong></td><td>${voucher.type==='percent'?`${Number(voucher.value)}%`:`${ui.money(voucher.value)}`}</td>
+          <td><span class="status">${voucher.active?'Đang bật':'Đang tắt'}</span></td>
+          <td><button class="btn btn-quiet btn-small" type="button" data-toggle-voucher="${ui.escape(voucher.code)}">${voucher.active?'Tắt':'Bật'}</button></td>
+        </tr>`).join('')||'<tr><td colspan="4" class="muted">Chưa có voucher.</td></tr>';
+      }
+      function resetProductForm(product){
+        $('productForm').reset();
+        $('productId').value=product?product.id:'';
+        $('productDialogTitle').textContent=product?'Sửa sản phẩm':'Thêm sản phẩm';
+        $('productName').value=product?product.name:'';
+        $('productCategory').value=product?product.category:'box';
+        $('productStyle').value=product?product.style:'';
+        $('productMaterial').value=product?product.material:'Kraft';
+        $('productFinish').value=product?product.finish:'Cán mờ';
+        $('productPrice').value=product?product.price:'1800';
+        $('productDiscount').value=product?product.discount:'20';
+        $('productGsm').value=product?product.gsm:'250';
+        $('productActive').value=product?String(product.active!==false):'true';
+        productDialog.showModal();
+      }
+      $('addProduct').addEventListener('click',()=>resetProductForm(null));
+      $('closeProductDialog').addEventListener('click',()=>productDialog.close());
+      productDialog.addEventListener('click',event=>{if(event.target===productDialog)productDialog.close();});
+      $('productRows').addEventListener('click',event=>{
+        const edit=event.target.closest('[data-edit-product]');
+        const remove=event.target.closest('[data-delete-product]');
+        if(edit){const product=store.getProducts().find(item=>item.id===edit.dataset.editProduct);if(product)resetProductForm(product);}
+        if(remove&&window.confirm('Xóa sản phẩm này khỏi thư viện?')){
+          store.saveProducts(store.getProducts().filter(item=>item.id!==remove.dataset.deleteProduct));
+          renderAll();ui.toast('Đã xóa sản phẩm.');
+        }
+      });
+      $('productForm').addEventListener('submit',event=>{
+        event.preventDefault();
+        const products=store.getProducts();
+        const id=$('productId').value||`custom-${Date.now()}`;
+        const category=store.getCategories().find(item=>item.key===$('productCategory').value);
+        const price=Math.max(1,Number($('productPrice').value));
+        const discount=Math.min(90,Math.max(0,Number($('productDiscount').value)));
+        const existing=products.find(product=>product.id===id);
+        const product={
+          ...(existing||{}),id,name:$('productName').value.trim(),category:category.key,categoryName:category.name,
+          style:$('productStyle').value.trim(),description:existing?existing.description:`Bao bì ${$('productStyle').value.trim().toLocaleLowerCase('vi')} tùy chỉnh theo thương hiệu.`,
+          image:existing&&existing.category===category.key?existing.image:`img/${category.image}`,price,
+          originalPrice:Math.round(price/(1-discount/100)/10)*10,discount,rating:existing?existing.rating:4.8,
+          reviews:existing?existing.reviews:0,sold:existing?existing.sold:0,material:$('productMaterial').value,
+          finish:$('productFinish').value,gsm:Number($('productGsm').value),
+          dimensions:existing?existing.dimensions:[200,150,100],useCases:existing?existing.useCases:'Sản phẩm thương hiệu',
+          active:$('productActive').value==='true'
+        };
+        store.saveProducts(existing?products.map(item=>item.id===id?product:item):[product,...products]);
+        productDialog.close();renderAll();ui.toast('Sản phẩm đã được cập nhật và đồng bộ.');
+      });
+      $('orderRows').addEventListener('change',event=>{
+        const select=event.target.closest('[data-order-id]');
+        if(!select)return;
+        const orders=store.getOrders().map(order=>order.id===select.dataset.orderId?{...order,status:select.value}:order);
+        store.saveOrders(orders);renderAll();ui.toast('Đã cập nhật trạng thái đơn hàng.');
+      });
+      $('voucherForm').addEventListener('submit',event=>{
+        event.preventDefault();
+        const code=$('voucherCode').value.trim().toUpperCase();
+        const vouchers=store.getVouchers();
+        if(vouchers.some(voucher=>voucher.code.toUpperCase()===code)){ui.toast('Mã voucher đã tồn tại.',true);return;}
+        const type=$('voucherType').value,value=Number($('voucherValue').value);
+        if(type==='percent'&&value>90){ui.toast('Mức giảm theo phần trăm tối đa là 90%.',true);return;}
+        vouchers.unshift({code,type,value,active:true,description:type==='percent'?`Giảm ${value}% đơn hàng`:`Giảm ${ui.money(value)} đơn hàng`});
+        store.saveVouchers(vouchers);$('voucherForm').reset();renderVouchers();ui.toast('Đã tạo voucher.');
+      });
+      $('voucherRows').addEventListener('click',event=>{
+        const button=event.target.closest('[data-toggle-voucher]');
+        if(!button)return;
+        const vouchers=store.getVouchers().map(voucher=>voucher.code===button.dataset.toggleVoucher?{...voucher,active:!voucher.active}:voucher);
+        store.saveVouchers(vouchers);renderVouchers();ui.toast('Đã cập nhật trạng thái voucher.');
+      });
+      function renderAll(){renderDashboard();renderProducts();renderOrders();renderVouchers();}
+      window.addEventListener('epack:store-change',event=>{if(event.detail&&['products','orders','vouchers'].includes(event.detail.key))renderAll();});
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

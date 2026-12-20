@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f8e9">
+  <title>Dashboard khách hàng — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-dashboard-role="buyer">
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <header class="page-head dashboard-heading">
+      <div><span class="eyebrow"><i></i> Không gian khách hàng</span><h1>Xin chào, Cà Phê Mộc</h1><p>Theo dõi yêu cầu báo giá, đơn hàng và thiết kế bao bì của bạn.</p></div>
+      <a class="btn btn-primary" href="product-detail.html?id=box-1&amp;studio=1">＋ Thiết kế bao bì</a>
+    </header>
+    <div class="dashboard-layout">
+      <nav class="panel dashboard-tabs" aria-label="Quản lý khách hàng">
+        <button type="button" data-dashboard-tab="rfqs" aria-selected="true">▤ Yêu cầu báo giá (RFQ)</button>
+        <button type="button" data-dashboard-tab="orders" aria-selected="false">▣ Đơn hàng của tôi</button>
+        <button type="button" data-dashboard-tab="designs" aria-selected="false">✎ Mẫu thiết kế đã lưu</button>
+      </nav>
+      <div class="dashboard-content">
+        <section class="panel dashboard-panel" id="buyer-rfqs">
+          <div class="section-head"><div><h2>Yêu cầu báo giá</h2><p>So sánh báo giá xưởng và chọn phương án phù hợp.</p></div><span class="badge" id="buyerRfqCount"></span></div>
+          <div id="buyerRfqList" class="dashboard-card-list"></div>
+        </section>
+        <section class="panel dashboard-panel" id="buyer-orders" hidden>
+          <div class="section-head"><div><h2>Đơn hàng của tôi</h2><p>Tiến độ được cập nhật trực tiếp từ xưởng đối tác.</p></div></div>
+          <div id="buyerOrderList" class="dashboard-card-list"></div>
+        </section>
+        <section class="panel dashboard-panel" id="buyer-designs" hidden>
+          <div class="section-head"><div><h2>Mẫu thiết kế đã lưu</h2><p>Tiếp tục chỉnh sửa quy cách hoặc gửi yêu cầu báo giá.</p></div></div>
+          <div id="buyerDesignList" class="design-card-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/store.js"></script><script src="js/app.js"></script><script src="js/apiService.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>
