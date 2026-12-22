@@ -5,11 +5,11 @@
 > Eco-Smart Packaging Solutions — Thiết kế. Cấu hình. Nhận báo giá. Tất cả trên một nền tảng duy nhất.
 
 
-
 [![UEH University](https://img.shields.io/badge/University-UEH-005F69)](https://ueh.edu.vn)
-![Course](https://img.shields.io/badge/Course-E--Commerce%20App%20Development-blue)
-![Class ID](https://img.shields.io/badge/Class%20ID-26C3INF50902701-orange)
 
+Đại học Kinh tế Thành phố Hồ Chí Minh (UEH)  
+Course: Phát triển ứng dụng thương mại điện tử  
+Class ID: 26C3INF50902701
 
 \---
 
