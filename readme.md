@@ -27,7 +27,7 @@ Thay vì phải liên hệ thủ công qua nhiều kênh (điện thoại, Zalo,
 
 
 
-* Website minh họa (Prototype): \[Truy cập E-Pack Demo]([https://google.com](https://team1-ecomerce.github.io/Nhom1-PTUDTMDT/))
+* Website minh họa (Prototype): \[Truy cập E-Pack Demo](https://team1-ecomerce.github.io/Nhom1-PTUDTMDT/)
 * Giảng viên hướng dẫn: TS. Nguyễn Mạnh Tuấn
 * Đơn vị thực hiện: Nhóm 01 
 
