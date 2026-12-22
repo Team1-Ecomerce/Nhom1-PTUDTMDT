@@ -9,8 +9,8 @@
 
 Đại học Kinh tế Thành phố Hồ Chí Minh (UEH)  
 Course: Phát triển ứng dụng thương mại điện tử  
-Class ID: 26C3INF50902701
-
+Class ID: 26C3INF50902701  
+Demo: [Nhom1-PTUDTMDT](https://github.com/Team1-Ecomerce/Nhom1-PTUDTMDT/tree/main)
 \---
 
 
