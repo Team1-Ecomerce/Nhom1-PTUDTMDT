@@ -6,14 +6,9 @@
 
 
 
-\[!\[UEH University](https://shields.io)](https://ueh.edu.vn)
-
-\[!\[Course](https://shields.io)]()
-
-\[!\[Class ID](https://shields.io)]()
-
-\[!\[Demo](https://shields.io)](https://google.com)
-
+[![UEH University](https://img.shields.io/badge/University-UEH-005F69)](https://ueh.edu.vn)
+![Course](https://img.shields.io/badge/Course-E--Commerce%20App%20Development-blue)
+![Class ID](https://img.shields.io/badge/Class%20ID-26C3INF50902701-orange)
 
 
 \---
