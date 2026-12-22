@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <title>Đăng ký / Đăng nhập — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <header class="page-head"><span class="eyebrow"><i></i> Tài khoản E-PACK</span><h1>Tham gia cộng đồng bao bì</h1><p>Tạo tài khoản cá nhân hoặc đăng ký xưởng sản xuất để bắt đầu.</p></header>
+    <div class="register-layout">
+      <section class="panel register-card">
+        <div class="section-head"><div><h2>Đăng ký thành viên</h2></div></div>
+        <div class="login-tabs register-tabs" role="tablist" aria-label="Chọn loại tài khoản">
+          <button type="button" role="tab" id="customerTab" aria-selected="true"><span class="register-tab-title">Người tiêu dùng cá nhân</span><small class="register-tab-note">(Bạn muốn đặt sản xuất bao bì)</small></button>
+          <button type="button" role="tab" id="supplierTab" aria-selected="false"><span class="register-tab-title">Doanh nghiệp cung ứng</span><small class="register-tab-note">(Bạn là xưởng sản xuất bao bì)</small></button>
+        </div>
+        <form class="form-stack" id="registerForm">
+          <input type="hidden" name="role" value="Customer">
+          <label class="field"><span id="fullNameLabel">Họ và tên</span><input name="fullName" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>Số điện thoại</span><input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="field" id="strengthField" hidden><span>Dòng bao bì thế mạnh</span><input name="strengths" disabled placeholder="Ví dụ: Hộp giấy, túi Kraft"></label>
+          <label class="field"><span>Mật khẩu</span><input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+          <p class="form-message" id="registerMessage" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Tạo tài khoản</button>
+        </form>
+      </section>
+      <section class="panel register-card login-card">
+        <div class="section-head"><div><h2>Đăng nhập nhanh</h2><p>Đăng nhập bằng thông tin tài khoản đã đăng ký.</p></div></div>
+        <form class="form-stack" id="quickLoginForm">
+          <label class="field"><span>Email / Tên đăng nhập</span><input name="username" autocomplete="username" required></label>
+          <label class="field"><span>Mật khẩu</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <p class="form-message" id="loginMessage" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Đăng nhập</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/businessRules/authRules.js"></script><script src="js/businessRules/pricingRules.js"></script><script src="js/businessRules/rfqOrderRules.js"></script><script src="js/businessRules/matchingRules.js"></script><script src="js/businessRules/index.js"></script><script src="js/mockDb.js"></script><script src="js/store.js"></script><script src="js/app.js"></script>
+  <script>
+    (function(){
+      const db=window.EPackMockDb,auth=window.EPackBusinessRules.auth,$=id=>document.getElementById(id);
+      const form=$('registerForm'),strength=form.elements.strengths;
+      function setRole(role){
+        const supplier=role==='Supplier';
+        form.elements.role.value=role;
+        $('customerTab').setAttribute('aria-selected',String(!supplier));
+        $('supplierTab').setAttribute('aria-selected',String(supplier));
+        $('fullNameLabel').textContent=supplier?'Tên doanh nghiệp / Xưởng':'Họ và tên';
+        strength.disabled=!supplier;
+        strength.required=supplier;
+        $('strengthField').hidden=!supplier;
+        form.elements.fullName.autocomplete=supplier?'organization':'name';
+      }
+      function safeReturnTo(user){
+        const requested=db.consumeReturnTo()||new URLSearchParams(location.search).get('returnTo')||'';
+        const allowed=new Set(['index.html','category.html','product-detail.html','checkout.html','account.html','buyer-dashboard.html','supplier-dashboard.html','admin-dashboard.html','admin.html']);
+        if(requested){
+          const target=new URL(requested,location.href);
+          const file=target.pathname.split('/').pop();
+          if(target.origin===location.origin&&allowed.has(file)){
+            if((file==='admin.html'||file==='admin-dashboard.html')&&user.role!=='Admin')return 'buyer-dashboard.html';
+            if(file==='supplier-dashboard.html'&&user.role!=='Supplier')return 'buyer-dashboard.html';
+            if(file==='buyer-dashboard.html'&&user.role!=='Customer')return 'index.html';
+            return `${file}${target.search}${target.hash}`;
+          }
+        }
+        return user.role==='Admin'?'admin-dashboard.html':user.role==='Supplier'?'supplier-dashboard.html':'buyer-dashboard.html';
+      }
+      function login(username,password,message){
+        try{
+          const user=auth.authenticate(db,username,password);
+          db.saveSession(user);
+          window.location.href=safeReturnTo(user);
+        }catch(error){message.textContent=error.message;message.hidden=false;}
+      }
+      $('customerTab').addEventListener('click',()=>setRole('Customer'));
+      $('supplierTab').addEventListener('click',()=>setRole('Supplier'));
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        const message=$('registerMessage');
+        message.hidden=true;
+        try{
+          const values=Object.fromEntries(new FormData(form).entries());
+          const user=db.createUser({
+            fullName:values.fullName,email:values.email,phone:values.phone,password:values.password,
+            role:values.role,businessInfo:values.role==='Supplier'?{strengths:values.strengths}:{}
+          });
+          db.saveSession(user);
+          window.location.href=safeReturnTo(user);
+        }catch(error){message.textContent=error.message;message.hidden=false;}
+      });
+      $('quickLoginForm').addEventListener('submit',event=>{
+        event.preventDefault();
+        const values=Object.fromEntries(new FormData(event.currentTarget).entries());
+        login(values.username,values.password,$('loginMessage'));
+      });
+      const query=new URLSearchParams(location.search);
+      if(query.get('role')?.toLowerCase()==='supplier')setRole('Supplier');
+      if(query.get('login')==='1')$('quickLoginForm').elements.username.focus();
+      if(db.getSession())window.location.href=safeReturnTo(db.getSession());
+    })();
+  </script>
+</body>
+</html>

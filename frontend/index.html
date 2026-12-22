@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <title>E-PACK — Marketplace bao bì giấy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=studio-welcome-1">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow"><i></i> Sàn kết nối Thiết kế &amp; Xưởng sản xuất bao bì</span>
+          <h1>Bao bì mang dấu ấn riêng, <span>từ ý tưởng đến xưởng in</span></h1>
+          <p class="hero-copy">Chọn cấu trúc, thử chất liệu và tùy chỉnh kích thước — sẵn sàng gửi yêu cầu báo giá cho xưởng phù hợp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="category.html">Khám phá thư viện mẫu <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="product-detail.html?id=box-1&amp;studio=1">Thiết kế từ đầu &amp; Dán Logo</a>
+          </div>
+          <ul class="hero-stats" aria-label="E-PACK trong một cái nhìn">
+            <li><strong>500+</strong><span>Khuôn bế chuẩn</span></li>
+            <li><strong>50+</strong><span>Xưởng đối tác</span></li>
+            <li><strong>24h</strong><span>Nhận báo giá</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <section class="hero-preview is-welcome-visible" id="heroPreview" data-mode="mockup" data-material="kraft" data-structure="box" aria-label="Trình diễn mẫu bao bì">
+            <div class="hero-preview-header">
+              <div><span class="hero-preview-kicker">STUDIO NHANH</span><h2>Thử ý tưởng của bạn</h2></div>
+              <span class="preview-live"><i></i> Xem trước</span>
+            </div>
+            <div class="hero-preview-toolbar">
+              <div class="hero-preview-modes" role="group" aria-label="Chế độ xem">
+                <button type="button" data-preview-mode="mockup" aria-pressed="true">Mẫu</button>
+                <button type="button" data-preview-mode="dieline" aria-pressed="false">Khuôn bế</button>
+              </div>
+              <div class="hero-preview-logo-actions">
+                <button class="hero-preview-logo-toggle" id="heroPreviewLogoToggle" type="button" aria-pressed="false">
+                  <span aria-hidden="true">+</span> <span data-logo-toggle-label>Thử dán logo mẫu</span>
+                </button>
+                <button class="hero-preview-upload" id="heroPreviewUpload" type="button">Tải logo của bạn</button>
+                <input id="heroPreviewLogoFile" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+              </div>
+            </div>
+            <div class="hero-preview-stage">
+              <img class="hero-preview-image hero-preview-mockup" id="heroPreviewMockup" src="img/category-box.png" alt="Hộp giấy kraft mẫu">
+              <img class="hero-preview-image hero-preview-dieline" id="heroPreviewDieline" src="img/dieline-box.png" alt="Khuôn bế hộp giấy" aria-hidden="true">
+              <div class="logo-preview-layer" id="heroPreviewLogoLayer" data-source="sample" aria-hidden="true" hidden>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 15 8l6 1-4.3 4.2 1 6-5.7-3-5.7 3 1-6L3 9l6-1 3-5.5Z" fill="currentColor"/><path d="m8 12 2.5 2.5L16 9" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <strong>E-PACK</strong>
+              </div>
+              <span class="hero-preview-stage-label" id="heroPreviewLabel">Hộp giấy · Nắp gài</span>
+              <div class="studio-welcome-cover" id="studioWelcomeCover" aria-hidden="false">
+                <div class="studio-welcome-content">
+                  <img class="studio-welcome-logo" src="img/epack-logo.png" alt="E-PACK">
+                  <p>Biến ý tưởng bao bì thành bản mẫu trực quan trong 5 giây</p>
+                  <button class="studio-welcome-prompt" id="studioWelcomePrompt" type="button">✨ Thử thiết kế ngay</button>
+                </div>
+              </div>
+            </div>
+            <div class="logo-preview-controls" id="heroPreviewLogoControls" hidden>
+              <label class="logo-preview-range">
+                <span>Thu phóng <output id="heroPreviewScaleOutput" for="heroPreviewScale">100%</output></span>
+                <input id="heroPreviewScale" type="range" min="0.5" max="1.8" step="0.1" value="1" aria-label="Thu phóng logo">
+              </label>
+              <label class="logo-preview-range">
+                <span>Xoay góc <output id="heroPreviewRotateOutput" for="heroPreviewRotate">0°</output></span>
+                <input id="heroPreviewRotate" type="range" min="-180" max="180" step="1" value="0" aria-label="Xoay góc logo">
+              </label>
+              <button class="logo-preview-reset" id="heroPreviewLogoReset" type="button" aria-label="Đặt lại vị trí">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.2 7.3A6.2 6.2 0 1 1 3.8 11"/><path d="M4.2 3.8v3.8H8"/></svg>
+                Đặt lại vị trí
+              </button>
+            </div>
+            <div class="hero-preview-controls">
+              <div class="hero-preview-control">
+                <span class="hero-preview-label">Cấu trúc</span>
+                <div class="hero-preview-categories" role="group" aria-label="Chọn cấu trúc bao bì">
+                  <button type="button" data-preview-category="box" aria-pressed="true">Hộp</button>
+                  <button type="button" data-preview-category="bag" aria-pressed="false">Túi</button>
+                  <button type="button" data-preview-category="tube" aria-pressed="false">Tube</button>
+                  <button type="button" data-preview-category="label" aria-pressed="false">Nhãn</button>
+                </div>
+              </div>
+              <div class="hero-preview-control">
+                <span class="hero-preview-label">Chất liệu tham khảo</span>
+                <div class="hero-preview-materials" role="group" aria-label="Chọn chất liệu">
+                  <button type="button" data-preview-material="kraft" aria-pressed="true"><i></i>Kraft nâu</button>
+                  <button type="button" data-preview-material="ivory" aria-pressed="false"><i></i>Ivory trắng</button>
+                  <button type="button" data-preview-material="black" aria-pressed="false"><i></i>Mỹ thuật đen</button>
+                </div>
+              </div>
+            </div>
+            <div class="hero-preview-bottom">
+              <div class="hero-preview-commercial">
+                <div class="hero-preview-spec"><span>Kích thước gợi ý</span><strong id="heroPreviewDimensions" aria-live="polite">120 × 80 × 45 mm</strong></div>
+                <span class="hero-preview-supplier-status"><i></i>15 xưởng nhận mẫu này</span>
+              </div>
+              <a class="hero-preview-action" id="heroPreviewAction" href="product-detail.html?id=box-1&amp;studio=1">Khởi tạo mẫu <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="flash-sale">
+      <div class="flash-strip">
+        <div class="flash-intro">
+          <span class="eyebrow"><i></i> Ưu đãi giới hạn</span>
+          <h2>Flash Sale bao bì</h2>
+          <p class="muted small">Chọn mẫu ưu đãi, đặt theo số lượng phù hợp.</p>
+          <div class="countdown" id="countdown" aria-label="Ưu đãi được làm mới sau">
+            <span class="countdown-unit"><strong>00</strong><small>Ngày</small></span>
+            <span class="countdown-unit"><strong>00</strong><small>Giờ</small></span>
+            <span class="countdown-unit"><strong>00</strong><small>Phút</small></span>
+            <span class="countdown-unit"><strong>00</strong><small>Giây</small></span>
+          </div>
+          <div class="flash-progress" role="progressbar" aria-label="Thời lượng ưu đãi còn lại" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="flashProgress"></span></div>
+          <p class="flash-reset-note">Ưu đãi mới được làm mới mỗi 24 giờ</p>
+        </div>
+        <div class="flash-marquee" aria-label="Danh sách chương trình khuyến mãi">
+          <div class="flash-products" id="flashProducts"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="featured">
+      <div class="section-head">
+        <div><h2>Sản phẩm nổi bật</h2><p>Mẫu bao bì được khách hàng quan tâm và tùy chỉnh nhiều.</p></div>
+        <a class="btn btn-outline btn-small" href="category.html">Xem tất cả 16 mẫu →</a>
+      </div>
+      <div class="product-grid featured-product-grid" id="featuredProducts"></div>
+    </section>
+
+    <section class="section section-mint" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head"><div><span class="section-kicker">BẮT ĐẦU THẬT DỄ</span><h2>Ý tưởng bao bì, chỉ với 4 bước</h2><p>Từ chọn mẫu đến nhận hàng, mọi thứ đều rõ ràng.</p></div></div>
+        <ol class="how-it-works">
+          <li class="how-it-works-step">
+            <span class="step-watermark" aria-hidden="true">01</span>
+            <div class="step-illustration" aria-hidden="true">
+              <div class="mini-structure-list">
+                <span class="mini-structure-choice is-active">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 10 12-6 12 6-12 6-12-6Z"/><path d="M4 10v12l12 6 12-6V10M16 16v12"/></svg>
+                  <span>Hộp</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 3 3 7-7"/></svg></i>
+                </span>
+                <span class="mini-structure-choice">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11h14l-1 17H10L9 11Z"/><path d="M12 11V7a4 4 0 0 1 8 0v4M16 15v8"/></svg>
+                  <span>Túi</span>
+                </span>
+                <span class="mini-structure-choice">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="8" rx="8" ry="3"/><path d="M8 8v16c0 1.7 3.6 3 8 3s8-1.3 8-3V8M8 15c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+                  <span>Tube</span>
+                </span>
+              </div>
+            </div>
+            <div class="step-content">
+              <span class="step-number">BƯỚC 01</span><h3>Chọn cấu trúc mẫu</h3><p>Khám phá hộp, túi, tube và nhãn in.</p>
+            </div>
+          </li>
+          <li class="how-it-works-step">
+            <span class="step-watermark" aria-hidden="true">02</span>
+            <div class="step-illustration" aria-hidden="true">
+              <div class="mini-upload-card">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 18V4m0 0L9 9m5-5 5 5"/><path d="M5 17v6h18v-6"/></svg>
+                <strong>brand-logo.svg</strong>
+                <span>Logo đã sẵn sàng</span>
+              </div>
+              <span class="mini-size-tag">120 × 80 × 45 mm</span>
+            </div>
+            <div class="step-content">
+              <span class="step-number">BƯỚC 02</span><h3>Tải logo &amp; chỉnh kích thước</h3><p>Thử chất liệu và quy cách theo nhu cầu.</p>
+            </div>
+          </li>
+          <li class="how-it-works-step">
+            <span class="step-watermark" aria-hidden="true">03</span>
+            <div class="step-illustration" aria-hidden="true">
+              <div class="mini-quote-card">
+                <div class="mini-quote-heading"><span>BÁO GIÁ NHANH</span><i>✓</i></div>
+                <div class="mini-quote-row"><span>Số lượng:</span><strong>500 pcs</strong></div>
+                <div class="mini-quote-row"><span>Đơn giá dự kiến:</span><strong>4.500đ</strong></div>
+              </div>
+            </div>
+            <div class="step-content">
+              <span class="step-number">BƯỚC 03</span><h3>Xem trước &amp; tính giá</h3><p>Kiểm tra thiết kế và tham khảo chi phí.</p>
+            </div>
+          </li>
+          <li class="how-it-works-step">
+            <span class="step-watermark" aria-hidden="true">04</span>
+            <div class="step-illustration" aria-hidden="true">
+              <div class="mini-order-progress">
+                <div class="mini-order-track"><i></i><i></i><i></i></div>
+                <div class="mini-order-stages">
+                  <span class="is-complete"><i>✓</i><small>Duyệt file</small></span>
+                  <span class="is-complete"><i>✓</i><small>Sản xuất</small></span>
+                  <span class="is-current"><i>3</i><small>Giao tận nơi</small></span>
+                </div>
+              </div>
+            </div>
+            <div class="step-content">
+              <span class="step-number">BƯỚC 04</span><h3>Xưởng sản xuất &amp; giao hàng</h3><p>Kết nối xưởng và theo dõi đơn hàng.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="how-it-works-cta"><a class="btn btn-primary btn-small" href="product-detail.html?id=box-1&amp;studio=1">Bắt đầu tạo mẫu ngay <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section marketplace-value" id="marketplace-value">
+      <div class="wrap">
+        <div class="section-head"><div><span class="section-kicker">MỘT SÀN KẾT NỐI, HAI PHÍA CÙNG PHÁT TRIỂN</span><h2>Dành cho Khách hàng &amp; Xưởng đối tác</h2><p>E-PACK kết nối nhu cầu bao bì với năng lực sản xuất, từ bản thiết kế đến đơn hàng thực tế.</p></div></div>
+        <div class="marketplace-value-grid">
+          <article class="marketplace-value-card marketplace-value-buyer">
+            <span class="marketplace-audience">DÀNH CHO NGƯỜI ĐẶT HÀNG</span>
+            <h3>Đặt sản xuất bao bì theo yêu cầu</h3>
+            <p>Chủ động hoàn thiện mẫu và tìm xưởng phù hợp với kế hoạch kinh doanh.</p>
+            <ul class="marketplace-benefits">
+              <li><i aria-hidden="true">✓</i><span>Tự chỉnh mẫu, kích thước và dán logo</span></li>
+              <li><i aria-hidden="true">✓</i><span>So sánh báo giá từ nhiều xưởng</span></li>
+              <li><i aria-hidden="true">✓</i><span>Cam kết rõ ràng về tiến độ sản xuất</span></li>
+            </ul>
+            <a class="btn btn-primary" href="category.html">Khám phá mẫu &amp; Báo giá <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="marketplace-value-card marketplace-value-supplier">
+            <span class="marketplace-audience">DÀNH CHO XƯỞNG SẢN XUẤT</span>
+            <h3>Tìm kiếm đơn hàng cho xưởng của bạn</h3>
+            <p>Tiếp cận nhu cầu B2B minh bạch, với thông tin và quy cách sẵn sàng để báo giá.</p>
+            <ul class="marketplace-benefits">
+              <li><i aria-hidden="true">✓</i><span>Nhận đơn có sẵn file khuôn bế chuẩn</span></li>
+              <li><i aria-hidden="true">✓</i><span>Thông số và số lượng được nêu rõ</span></li>
+              <li><i aria-hidden="true">✓</i><span>Mở rộng tệp khách hàng B2B</span></li>
+            </ul>
+            <a class="btn marketplace-supplier-cta" href="register.html?role=supplier">Đăng ký đối tác xưởng <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packaging-lines">
+      <div class="wrap">
+        <div class="section-head"><div><span class="section-kicker">THƯ VIỆN CẤU TRÚC</span><h2>Chọn đúng dòng bao bì</h2><p>Rê chuột để khám phá bản vẽ khuôn bế của từng cấu trúc.</p></div><a class="text-link" href="category.html">Khám phá tất cả <span aria-hidden="true">→</span></a></div>
+        <div class="category-tiles">
+          <a class="panel category-tile" href="category.html?category=box"><span class="category-tile-visual"><img class="category-tile-image category-tile-image-main" src="img/category-box.png" alt="Hộp giấy kraft"><img class="category-tile-image category-tile-dieline" src="img/dieline-box.png" alt="" aria-hidden="true" loading="lazy"><span class="category-tile-state category-tile-state-mockup" aria-hidden="true">3D View</span><span class="category-tile-state category-tile-state-dieline" aria-hidden="true">Xem khuôn bế</span></span><span class="category-tile-copy"><h3>Hộp giấy</h3><span class="muted small">Nắp gài, âm dương, bao diêm, quai xách</span></span></a>
+          <a class="panel category-tile" href="category.html?category=bag"><span class="category-tile-visual"><img class="category-tile-image category-tile-image-main" src="img/category-bag.jpg" alt="Túi giấy kraft"><img class="category-tile-image category-tile-dieline" src="img/dieline-bag.png" alt="" aria-hidden="true" loading="lazy"><span class="category-tile-state category-tile-state-mockup" aria-hidden="true">3D View</span><span class="category-tile-state category-tile-state-dieline" aria-hidden="true">Xem khuôn bế</span></span><span class="category-tile-copy"><h3>Túi giấy</h3><span class="muted small">Nhiều kiểu quai, đáy dẹp, cửa sổ</span></span></a>
+          <a class="panel category-tile" href="category.html?category=tube"><span class="category-tile-visual"><img class="category-tile-image category-tile-image-main" src="img/category-tube.jpg" alt="Ống tube giấy kraft"><img class="category-tile-image category-tile-dieline" src="img/dieline-tube.png" alt="" aria-hidden="true" loading="lazy"><span class="category-tile-state category-tile-state-mockup" aria-hidden="true">3D View</span><span class="category-tile-state category-tile-state-dieline" aria-hidden="true">Xem khuôn bế</span></span><span class="category-tile-copy"><h3>Tube giấy</h3><span class="muted small">Nắp thiếc, nắp giấy, Kraft</span></span></a>
+          <a class="panel category-tile" href="category.html?category=label"><span class="category-tile-visual"><img class="category-tile-image category-tile-image-main" src="img/category-label.jpg" alt="Nhãn in giấy kraft"><img class="category-tile-image category-tile-dieline" src="img/dieline-label.png" alt="" aria-hidden="true" loading="lazy"><span class="category-tile-state category-tile-state-mockup" aria-hidden="true">3D View</span><span class="category-tile-state category-tile-state-dieline" aria-hidden="true">Xem khuôn bế</span></span><span class="category-tile-copy"><h3>Nhãn in</h3><span class="muted small">Decal cuộn, tem rời, nhãn niêm phong</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section inspiration-section" id="inspiration">
+      <div class="wrap">
+        <div class="section-head"><div><span class="section-kicker">GÓC CẢM HỨNG</span><h2>Đóng gói đẹp, bắt đầu từ lựa chọn đúng</h2><p>Khám phá những ứng dụng bao bì cho sản phẩm và thương hiệu của bạn.</p></div><a class="text-link" href="category.html">Tìm mẫu phù hợp <span aria-hidden="true">→</span></a></div>
+        <div class="inspiration-grid">
+          <a class="inspiration-card" href="category.html?category=box"><img src="img/packaging-box.jpg" alt="Hộp giấy cho mỹ phẩm" loading="lazy"><span class="inspiration-overlay"><span>Mỹ phẩm</span><strong>Chăm chút từng khoảnh khắc mở hộp</strong><small>Khám phá hộp giấy <b aria-hidden="true">↗</b></small></span></a>
+          <a class="inspiration-card" href="category.html?category=bag"><img src="img/packaging-bag.jpg" alt="Túi giấy cho sản phẩm thời trang" loading="lazy"><span class="inspiration-overlay"><span>Thời trang</span><strong>Mang thương hiệu đi xa hơn</strong><small>Khám phá túi giấy <b aria-hidden="true">↗</b></small></span></a>
+          <a class="inspiration-card" href="category.html?category=tube"><img src="img/packaging-tube.jpg" alt="Tube giấy cho thực phẩm và trà" loading="lazy"><span class="inspiration-overlay"><span>Thực phẩm</span><strong>Bảo quản tốt, trọn vị tự nhiên</strong><small>Khám phá tube giấy <b aria-hidden="true">↗</b></small></span></a>
+          <a class="inspiration-card" href="category.html?category=label"><img src="img/packaging-label.jpg" alt="Nhãn in cho quà tặng" loading="lazy"><span class="inspiration-overlay"><span>Quà tặng</span><strong>Thêm dấu ấn riêng trên mỗi món quà</strong><small>Khám phá nhãn in <b aria-hidden="true">↗</b></small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="studio-cta">
+        <div><span class="section-kicker">SẴN SÀNG BẮT ĐẦU?</span><h2>Bạn đã có ý tưởng bao bì?</h2><p>Tải logo, tùy chỉnh kích thước và bắt đầu nhận báo giá.</p></div>
+        <a class="btn btn-primary" href="product-detail.html?id=box-1&amp;studio=1">Thiết kế từ đầu <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div id="siteFooter"></div>
+  <div id="aiWidget"></div>
+  <script src="js/businessRules/authRules.js"></script><script src="js/businessRules/pricingRules.js"></script><script src="js/businessRules/rfqOrderRules.js"></script><script src="js/businessRules/matchingRules.js"></script><script src="js/data/vouchers.js"></script><script src="js/businessRules/voucherRules.js"></script><script src="js/businessRules/index.js"></script><script src="js/mockDb.js"></script><script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/uploadService.js"></script>
+  <script src="js/data/promotions.js"></script>
+  <script>
+    (function(){
+      const store=window.EPackStore,ui=window.EPackUI;
+      const featured=document.getElementById('featuredProducts');
+      const flash=document.getElementById('flashProducts');
+      const preview=document.getElementById('heroPreview');
+      const previewCategories={
+        box:{name:'Hộp giấy',style:'Nắp gài',mockup:'img/category-box.png',dieline:'img/dieline-box.png',dimensions:'120 × 80 × 45 mm'},
+        bag:{name:'Túi giấy',style:'Quai xoắn',mockup:'img/category-bag.jpg',dieline:'img/dieline-bag.png',dimensions:'250 × 120 × 320 mm'},
+        tube:{name:'Tube giấy',style:'Nắp thiếc',mockup:'img/category-tube.jpg',dieline:'img/dieline-tube.png',dimensions:'75 × 75 × 160 mm'},
+        label:{name:'Nhãn in',style:'Giấy vỡ',mockup:'img/category-label.jpg',dieline:'img/dieline-label.png',dimensions:'65 × 45 mm'}
+      };
+      const previewProductIds={box:'box-1',bag:'bag-1',tube:'tube-1',label:'label-1'};
+      function render(){
+        const products=store.getProducts().filter(product=>product.active!==false);
+        featured.innerHTML=products.slice().sort((a,b)=>b.sold-a.sold).slice(0,8).map(product=>ui.productCard(product,{showDieline:false,featured:true})).join('')||'<div class="empty-state">Chưa có sản phẩm nào được đăng bán.</div>';
+        const promotions=window.fetchMockPromotions().filter(promotion=>promotion.status==='active');
+        const promotionCards=promotions.map(promotion=>`<article class="voucher-campaign-card">
+          <span class="product-tag">${ui.escape(promotion.badge)}</span>
+          <h3>${ui.escape(promotion.code)}</h3>
+          <p>${ui.escape(promotion.description)}</p>
+          <span class="muted small">Còn ${Number(promotion.remaining).toLocaleString('vi-VN')} mã</span>
+          <button class="btn btn-outline btn-small" type="button" data-copy-voucher="${ui.escape(promotion.code)}">Sao chép mã</button>
+        </article>`).join('')||'<article class="voucher-campaign-card"><p>Ưu đãi mới sẽ sớm được cập nhật.</p></article>';
+        const actionCard='<a class="voucher-campaign-card voucher-campaign-card-cta" href="promotions.html"><span class="voucher-cta-icon" aria-hidden="true">🎁</span><strong>Xem tất cả chương trình khuyến mãi →</strong></a>';
+        const promoGroup=`<div class="flash-promo-group">${promotionCards}${actionCard}</div>`;
+        flash.innerHTML=`${promoGroup}<div class="flash-promo-group" aria-hidden="true">${promotionCards}${actionCard}</div>`;
+        flash.lastElementChild.querySelectorAll('a,button').forEach(element=>element.setAttribute('tabindex','-1'));
+      }
+      if(preview){
+        const mockup=document.getElementById('heroPreviewMockup'),dieline=document.getElementById('heroPreviewDieline');
+        const previewLabel=document.getElementById('heroPreviewLabel'),dimensions=document.getElementById('heroPreviewDimensions');
+        const logoToggle=document.getElementById('heroPreviewLogoToggle'),logoLayer=document.getElementById('heroPreviewLogoLayer');
+        const logoToggleLabel=logoToggle.querySelector('[data-logo-toggle-label]'),logoToggleIcon=logoToggle.querySelector('[aria-hidden="true"]');
+        const logoUpload=document.getElementById('heroPreviewUpload'),logoFile=document.getElementById('heroPreviewLogoFile');
+        const logoControls=document.getElementById('heroPreviewLogoControls'),logoStage=logoLayer.parentElement;
+        const scaleInput=document.getElementById('heroPreviewScale'),rotateInput=document.getElementById('heroPreviewRotate');
+        const scaleOutput=document.getElementById('heroPreviewScaleOutput'),rotateOutput=document.getElementById('heroPreviewRotateOutput');
+        const logoReset=document.getElementById('heroPreviewLogoReset');
+        const welcomeCover=document.getElementById('studioWelcomeCover');
+        const welcomePrompt=document.getElementById('studioWelcomePrompt');
+        const sampleLogoMarkup=logoLayer.innerHTML;
+        const previewAction=document.getElementById('heroPreviewAction');
+        let uploadedLogoData='';
+        let uploadedLogoUrl='';
+        let logoReadToken=0;
+        let logoReadPending=false;
+        let logoPosition={x:50,y:50};
+        let dragState=null;
+        let isUserEngaged=false;
+        function clearUploadedLogo(){
+          if(uploadedLogoUrl.startsWith('blob:'))URL.revokeObjectURL(uploadedLogoUrl);
+          uploadedLogoUrl='';
+          uploadedLogoData='';
+        }
+        let welcomeTimer=null;
+        let studioTimer=null;
+        function clearWelcomeTimers(){
+          if(welcomeTimer!==null){window.clearTimeout(welcomeTimer);welcomeTimer=null;}
+          if(studioTimer!==null){window.clearTimeout(studioTimer);studioTimer=null;}
+        }
+        function setWelcomeVisible(visible){
+          if(!visible&&welcomeCover.contains(document.activeElement))document.activeElement.blur();
+          preview.classList.toggle('is-welcome-visible',visible);
+          welcomeCover.setAttribute('aria-hidden',String(!visible));
+          welcomeCover.inert=!visible;
+        }
+        function scheduleWelcomeReturn(){
+          clearWelcomeTimers();
+          if(isUserEngaged||preview.matches(':hover'))return;
+          studioTimer=window.setTimeout(()=>{
+            studioTimer=null;
+            if(isUserEngaged||preview.matches(':hover'))return;
+            setWelcomeVisible(true);
+            welcomeTimer=window.setTimeout(()=>{
+              welcomeTimer=null;
+              if(isUserEngaged||preview.matches(':hover'))return;
+              setWelcomeVisible(false);
+              scheduleWelcomeReturn();
+            },4000);
+          },8000);
+        }
+        function startWelcomeCycle(){
+          clearWelcomeTimers();
+          if(isUserEngaged)return;
+          if(preview.matches(':hover')){setWelcomeVisible(false);return;}
+          setWelcomeVisible(true);
+          welcomeTimer=window.setTimeout(()=>{
+            welcomeTimer=null;
+            if(isUserEngaged||preview.matches(':hover'))return;
+            setWelcomeVisible(false);
+            scheduleWelcomeReturn();
+          },4000);
+        }
+        function openStudio(){
+          clearWelcomeTimers();
+          setWelcomeVisible(false);
+        }
+        function engageStudio(){
+          isUserEngaged=true;
+          clearWelcomeTimers();
+          setWelcomeVisible(false);
+        }
+        preview.addEventListener('mouseenter',openStudio);
+        preview.addEventListener('mouseleave',()=>{
+          if(!isUserEngaged)scheduleWelcomeReturn();
+        });
+        preview.addEventListener('touchstart',event=>{
+          if(event.target.closest('#studioWelcomePrompt'))engageStudio();
+          else openStudio();
+        },{passive:true});
+        welcomePrompt.addEventListener('click',engageStudio);
+        startWelcomeCycle();
+        function updateLogoTransform(){
+          const scale=Number(scaleInput.value);
+          const rotation=Number(rotateInput.value);
+          logoLayer.style.setProperty('--scale',String(scale));
+          logoLayer.style.setProperty('--rotate',`${rotation}deg`);
+          scaleOutput.value=`${Math.round(scale*100)}%`;
+          rotateOutput.value=`${rotation}°`;
+        }
+        function resetLogoPosition(){
+          logoPosition={x:50,y:50};
+          logoLayer.style.setProperty('--logo-x','50%');
+          logoLayer.style.setProperty('--logo-y','50%');
+          scaleInput.value='1';
+          rotateInput.value='0';
+          updateLogoTransform();
+        }
+        function setLogoVisible(visible){
+          logoLayer.hidden=!visible;
+          logoControls.hidden=!visible;
+        }
+        function finishLogoDrag(event){
+          if(!dragState||dragState.pointerId!==event.pointerId)return;
+          dragState=null;
+          delete logoLayer.dataset.dragging;
+          logoLayer.setAttribute('aria-grabbed','false');
+        }
+        document.querySelectorAll('[data-preview-mode]').forEach(button=>button.addEventListener('click',()=>{
+          engageStudio();
+          preview.dataset.mode=button.dataset.previewMode;
+          document.querySelectorAll('[data-preview-mode]').forEach(mode=>mode.setAttribute('aria-pressed',String(mode===button)));
+          dieline.setAttribute('aria-hidden',String(button.dataset.previewMode!=='dieline'));
+        }));
+        document.querySelectorAll('[data-preview-category]').forEach(button=>button.addEventListener('click',()=>{
+          const category=previewCategories[button.dataset.previewCategory];
+          if(!category)return;
+          engageStudio();
+          mockup.src=category.mockup;mockup.alt=`${category.name} mẫu`;
+          dieline.src=category.dieline;dieline.alt=`Khuôn bế ${category.name.toLowerCase()}`;
+          previewLabel.textContent=`${category.name} · ${category.style}`;
+          dimensions.textContent=category.dimensions;
+          preview.dataset.structure=button.dataset.previewCategory;
+          previewAction.href=`product-detail.html?id=${encodeURIComponent(previewProductIds[button.dataset.previewCategory])}&studio=1`;
+          document.querySelectorAll('[data-preview-category]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        }));
+        document.querySelectorAll('[data-preview-material]').forEach(button=>button.addEventListener('click',()=>{
+          engageStudio();
+          preview.dataset.material=button.dataset.previewMaterial;
+          document.querySelectorAll('[data-preview-material]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        }));
+        logoToggle.addEventListener('click',()=>{
+          engageStudio();
+          const enabled=logoToggle.getAttribute('aria-pressed')!=='true';
+          logoReadToken++;
+          logoReadPending=false;
+          clearUploadedLogo();
+          if(enabled){
+            logoLayer.innerHTML=sampleLogoMarkup;
+            logoLayer.dataset.source='sample';
+            resetLogoPosition();
+          }
+          logoToggle.setAttribute('aria-pressed',String(enabled));
+          setLogoVisible(enabled);
+          logoToggleLabel.textContent=enabled?'Đã dán logo mẫu':'Thử dán logo mẫu';
+          logoToggleIcon.textContent=enabled?'✓':'+';
+        });
+        scaleInput.addEventListener('input',()=>{engageStudio();updateLogoTransform();});
+        rotateInput.addEventListener('input',()=>{engageStudio();updateLogoTransform();});
+        logoReset.addEventListener('click',()=>{engageStudio();resetLogoPosition();});
+        logoLayer.addEventListener('pointerdown',event=>{
+          if(logoLayer.hidden||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+          engageStudio();
+          const stageBounds=logoStage.getBoundingClientRect();
+          if(!stageBounds.width||!stageBounds.height)return;
+          dragState={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,x:logoPosition.x,y:logoPosition.y};
+          logoLayer.dataset.dragging='true';
+          logoLayer.setAttribute('aria-grabbed','true');
+          logoLayer.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        logoLayer.addEventListener('pointermove',event=>{
+          if(!dragState||dragState.pointerId!==event.pointerId)return;
+          const stageBounds=logoStage.getBoundingClientRect();
+          const logoBounds=logoLayer.getBoundingClientRect();
+          const marginX=Math.min(49,(logoBounds.width/2+4)/stageBounds.width*100);
+          const marginY=Math.min(49,(logoBounds.height/2+4)/stageBounds.height*100);
+          logoPosition={
+            x:Math.min(100-marginX,Math.max(marginX,dragState.x+(event.clientX-dragState.startX)/stageBounds.width*100)),
+            y:Math.min(100-marginY,Math.max(marginY,dragState.y+(event.clientY-dragState.startY)/stageBounds.height*100))
+          };
+          logoLayer.style.setProperty('--logo-x',`${logoPosition.x}%`);
+          logoLayer.style.setProperty('--logo-y',`${logoPosition.y}%`);
+        });
+        logoLayer.addEventListener('pointerup',finishLogoDrag);
+        logoLayer.addEventListener('pointercancel',finishLogoDrag);
+        logoLayer.addEventListener('lostpointercapture',finishLogoDrag);
+        logoUpload.addEventListener('click',()=>{engageStudio();logoFile.click();});
+        logoFile.addEventListener('change',async()=>{
+          const file=logoFile.files?.[0];
+          logoFile.value='';
+          if(!file)return;
+          engageStudio();
+          const token=++logoReadToken;
+          logoReadPending=true;
+          try{
+            const asset=await window.EPackUploadService.uploadDesignAsset(file,'logo');
+            if(token!==logoReadToken){
+              if(asset.fileUrl.startsWith('blob:'))URL.revokeObjectURL(asset.fileUrl);
+              return;
+            }
+            logoReadPending=false;
+            clearUploadedLogo();
+            const image=document.createElement('img');
+            image.alt='';
+            image.addEventListener('error',()=>{
+              if(token!==logoReadToken)return;
+              clearUploadedLogo();
+              setLogoVisible(false);
+              ui.toast('Không thể hiển thị tệp logo đã chọn.',true);
+            },{once:true});
+            image.src=asset.fileUrl;
+            logoLayer.replaceChildren(image);
+            logoLayer.dataset.source='upload';
+            uploadedLogoData=asset.thumbnailUrl;
+            uploadedLogoUrl=asset.fileUrl;
+            resetLogoPosition();
+            setLogoVisible(true);
+            logoToggle.setAttribute('aria-pressed','false');
+            logoToggleLabel.textContent='Thử dán logo mẫu';
+            logoToggleIcon.textContent='+';
+          }catch(error){
+            if(token===logoReadToken){
+              logoReadPending=false;
+              ui.toast(error.message,true);
+            }
+          }
+        });
+        previewAction.addEventListener('click',event=>{
+          event.preventDefault();
+          engageStudio();
+          if(logoReadPending){
+            ui.toast('Logo đang được xử lý. Vui lòng thử lại sau giây lát.',true);
+            return;
+          }
+          const hasLogo=!logoLayer.hidden;
+          const state={
+            structure:preview.dataset.structure,
+            material:preview.dataset.material,
+            dimensions:dimensions.textContent.replace(/×/g,'x'),
+            viewMode:preview.dataset.mode,
+            hasLogo,
+            logoData:hasLogo?(logoLayer.dataset.source==='upload'?uploadedLogoData:'sample'):''
+          };
+          try{
+            sessionStorage.setItem('epack_quick_studio',JSON.stringify(state));
+          }catch(error){
+            console.error('E-PACK: Không thể lưu trạng thái Studio Nhanh.',error);
+            ui.toast('Không thể lưu mẫu hiện tại. Vui lòng thử lại hoặc dùng ảnh logo nhỏ hơn.',true);
+            return;
+          }
+          window.location.href=previewAction.href;
+        });
+        window.addEventListener('pagehide',clearUploadedLogo,{once:true});
+      }
+      async function copyVoucherCode(code){
+        if(navigator.clipboard?.writeText){
+          try{await navigator.clipboard.writeText(code);return;}
+          catch(error){console.warn('E-PACK: Clipboard API không khả dụng, thử cách sao chép dự phòng.',error);}
+        }
+        const input=document.createElement('textarea');
+        input.value=code;
+        input.style.position='fixed';
+        input.style.opacity='0';
+        document.body.appendChild(input);
+        input.select();
+        const copied=document.execCommand('copy');
+        input.remove();
+        if(!copied)throw new Error('Trình duyệt không hỗ trợ sao chép mã.');
+      }
+      const saleCycle=24*60*60*1000;
+      let end=Date.now()+saleCycle;
+      const progress=document.getElementById('flashProgress');
+      function countdown(){
+        const now=Date.now();
+        if(now>=end)end=now+saleCycle;
+        const remaining=end-now;
+        const values=[Math.floor(remaining/86400000),Math.floor(remaining%86400000/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)];
+        document.querySelectorAll('#countdown strong').forEach((node,index)=>node.textContent=String(values[index]).padStart(2,'0'));
+        if(progress){
+          const timeLeft=remaining/saleCycle*100;
+          progress.style.width=`${timeLeft}%`;
+          progress.parentElement.setAttribute('aria-valuenow',String(Math.round(timeLeft)));
+        }
+      }
+      flash.addEventListener('click',async event=>{
+        const button=event.target.closest('[data-copy-voucher]');
+        if(!button)return;
+        try{
+          await copyVoucherCode(button.dataset.copyVoucher);
+          ui.toast(`Đã sao chép mã ${button.dataset.copyVoucher}.`);
+        }catch(error){ui.toast('Không thể sao chép mã. Vui lòng nhập mã thủ công.',true);}
+      });
+      countdown();window.setInterval(countdown,1000);render();
+      window.addEventListener('epack:store-change',event=>{if(!event.detail||event.detail.key==='products')render();});
+    })();
+  </script>
+</body>
+</html>

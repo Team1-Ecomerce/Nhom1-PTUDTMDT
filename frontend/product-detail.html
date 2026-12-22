@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <title>Chi tiết bao bì — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="wrap">
+    <div style="padding-top:20px"><a class="muted small" href="category.html">← Trở về thư viện bao bì</a></div>
+    <section class="section" style="padding-top:20px">
+      <div class="detail-layout">
+        <div>
+          <div class="detail-preview" id="detailPreview">
+            <div class="preview-mode-toggle" id="previewModeToggle" role="group" aria-label="Chế độ xem trước" hidden>
+              <button type="button" id="preview2DButton" aria-pressed="true">2D Phẳng</button>
+              <button type="button" id="preview3DButton" aria-pressed="false">3D Tương tác</button>
+            </div>
+            <img id="productImage" src="img/packaging-box.jpg" alt="Mẫu bao bì">
+            <img class="detail-artwork" id="artworkPreview" alt="Ảnh thiết kế bao bì" hidden>
+            <img class="detail-logo" id="logoPreview" alt="Logo xem trước" hidden>
+            <span class="detail-epack-mark" id="epackLogoPreview" hidden>Powered by E-PACK</span>
+            <div class="preview3d-viewport" id="preview3DViewer" aria-label="Mô hình bao bì 3D" hidden></div>
+            <button class="preview-reset" id="reset3DView" type="button" hidden>↺ Đặt lại góc nhìn</button>
+            <span class="preview3d-hint" id="preview3DHint" hidden>🖱️ Kéo chuột để xoay 360° • Cuộn chuột để phóng to/thu nhỏ</span>
+          </div>
+          <div class="upload-area" id="uploadArea">
+            <label for="logoInput">＋ Tải logo doanh nghiệp lên</label>
+            <input id="logoInput" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp">
+            <p>Kéo thả logo lên đây · PNG, JPG, JPEG, SVG hoặc WebP · tối đa 10 MB</p>
+            <div class="file-name" id="logoFileName" aria-live="polite"></div>
+          </div>
+          <div class="upload-area">
+            <label for="artworkInput">＋ Tải ảnh thiết kế bao bì riêng (Full Wrap)</label>
+            <input id="artworkInput" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp">
+            <p>Ảnh phủ nền toàn bề mặt mô hình · PNG, JPG, JPEG, SVG hoặc WebP · tối đa 10 MB</p>
+            <div class="file-name" id="artworkFileName" aria-live="polite"></div>
+          </div>
+          <label class="field" id="logoPlacementField" hidden><span>Vị trí Logo</span>
+            <select id="logoPlacement">
+              <option value="FRONT">Mặt chính diện</option>
+              <option value="TOP_LID">Mặt trên / Nắp hộp</option>
+            </select>
+          </label>
+          <fieldset class="logo-policy" id="logoPolicy" hidden>
+            <legend>Dấu ấn E-PACK</legend>
+            <label><input id="removeEpackLogo" type="checkbox"> Loại bỏ logo E-PACK (Chế độ White-label độc quyền: +200.000đ)</label>
+            <p>Nhãn “Powered by E-PACK” mặc định nằm kín đáo ở góc mép dưới mặt sau.</p>
+          </fieldset>
+        </div>
+        <section class="detail-info">
+          <span class="product-tag" id="productCategory"></span>
+          <h1><span id="productName"></span><select id="productSelector" class="product-selector" aria-label="Chọn dòng sản phẩm" hidden></select></h1>
+          <div class="product-rating"><span id="productRating"></span> · <span id="reviewCount"></span></div>
+          <p class="detail-description" id="productDescription"></p>
+          <div class="detail-price"><span id="unitPrice"></span><small> / sản phẩm · giá tham khảo</small></div>
+          <div class="pill-row" id="productMeta"><span class="badge">✓ Xưởng đối tác phù hợp</span><span class="pill" id="discountPill"></span><span class="pill" id="soldPill"></span></div>
+          <div class="config-grid">
+            <label class="field" id="lengthField"><span>Kích thước · Dài (mm)</span><input id="length" type="number" min="10" max="2000"></label>
+            <label class="field" id="widthField"><span>Rộng (mm)</span><input id="width" type="number" min="10" max="2000"></label>
+            <label class="field" id="heightField"><span>Cao (mm)</span><input id="height" type="number" min="1" max="2000"></label>
+            <label class="field"><span>Chất liệu</span><select id="material"></select></label>
+            <label class="field"><span>Số lượng đặt in</span><select id="quantity"><option value="">-- Chọn số lượng --</option><option value="500">500</option><option value="1000">1.000</option><option value="5000">5.000</option><option value="10000">10.000</option></select></label>
+            <label class="field"><span>Gia công</span><select id="finish"></select></label>
+          </div>
+          <div class="panel" style="background:var(--mint);border-color:var(--mint-line);padding:12px">
+            <span class="small" id="priceLabel" style="color:var(--green-ink)">Tổng giá dự kiến theo số lượng</span>
+            <strong id="totalPrice" style="display:block;color:var(--green-ink);font:700 23px var(--font-family-base)"></strong>
+            <span id="unitEstimate" class="small" style="color:var(--muted)"></span>
+            <span id="logoRemovalEstimate" class="small" style="display:block;color:var(--muted)" hidden></span>
+          </div>
+          <div class="admin-actions" style="margin-top:12px">
+            <button class="btn btn-primary" id="addToCart" type="button">Thêm vào giỏ hàng</button>
+            <button class="btn btn-outline" id="requestQuote" type="button">Yêu cầu báo giá</button>
+          </div>
+          <p class="muted small" style="margin:9px 0 0">Giá là ước tính; xưởng xác nhận báo giá chính thức sau khi nhận yêu cầu.</p>
+        </section>
+      </div>
+      <div class="detail-tabs" role="tablist" aria-label="Thông tin sản phẩm">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tabSpecs" id="tabSpecsButton">Thông số kỹ thuật</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tabReviews" id="tabReviewsButton">Đánh giá &amp; nhận xét</button>
+      </div>
+      <section class="tab-panel" id="tabSpecs" role="tabpanel" aria-labelledby="tabSpecsButton">
+        <div class="panel"><h3 style="margin-bottom:10px;font:600 14px var(--font-family-base)">Mô tả &amp; quy cách</h3><p class="muted small" id="technicalDescription"></p><div class="table-wrap"><table><tbody id="specTable"></tbody></table></div></div>
+      </section>
+      <section class="tab-panel" id="tabReviews" role="tabpanel" aria-labelledby="tabReviewsButton" hidden>
+        <div class="review-list">
+          <article class="review-card"><div class="stars">★★★★★ <span class="muted small">5.0</span></div><p class="small" style="margin:5px 0">“Kích thước hộp chuẩn, màu in lên đẹp. Xưởng tư vấn kỹ phần ép kim.”</p><div class="pill-row"><img src="img/packaging-box.jpg" alt="Ảnh hộp giấy thực tế" style="width:60px;height:48px;object-fit:cover;border-radius:6px"><span class="muted small">Minh Anh · Chủ shop mỹ phẩm · Đã mua</span></div></article>
+          <article class="review-card"><div class="stars">★★★★★ <span class="muted small">4.8</span></div><p class="small" style="margin:5px 0">“Đã đặt lại nhiều lần. Mẫu xem trước giúp chốt thông số nhanh hơn.”</p><div class="pill-row"><img src="img/category-box.png" alt="Hộp giấy kraft" style="width:60px;height:48px;object-fit:cover;border-radius:6px"><span class="muted small">Quang Nam · Thương hiệu F&amp;B · Đã mua</span></div></article>
+        </div>
+      </section>
+    </section>
+    <section class="section" style="border-top:1px solid var(--line)">
+      <div class="section-head"><div><h2>Sản phẩm thường mua cùng</h2><p>Kết hợp bao bì để hoàn thiện trải nghiệm đóng gói.</p></div></div>
+      <div class="related-grid" id="relatedProducts"></div>
+    </section>
+  </main>
+  <dialog class="modal login-modal" id="rfqDialog" aria-labelledby="rfqDialogTitle">
+    <form id="rfqForm">
+      <div class="modal-head"><h2 id="rfqDialogTitle">Gửi yêu cầu báo giá</h2><button class="icon-button" id="closeRfqDialog" type="button" aria-label="Đóng">✕</button></div>
+      <div class="modal-body form-stack">
+        <p class="muted small" id="rfqSummary"></p>
+        <label class="field"><span>Ngày cần nhận hàng</span><input id="rfqNeededBy" type="date" required></label>
+        <label class="field"><span>Ghi chú cho xưởng</span><textarea id="rfqNotes" placeholder="Yêu cầu thêm về in ấn, đóng gói hoặc giao hàng..."></textarea></label>
+        <button class="btn btn-primary" type="submit">Xác nhận gửi yêu cầu</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="siteFooter"></div><div id="aiWidget"></div>
+  <script src="js/businessRules/authRules.js"></script><script src="js/businessRules/pricingRules.js"></script><script src="js/businessRules/rfqOrderRules.js"></script><script src="js/businessRules/matchingRules.js"></script><script src="js/businessRules/index.js"></script><script src="js/mockDb.js"></script><script src="js/store.js"></script><script src="js/app.js"></script><script src="js/apiService.js"></script><script src="js/uploadService.js"></script><script src="js/preview3d.js"></script>
+  <script>
+    (function(){
+      const store=window.EPackStore,ui=window.EPackUI;
+      const params=new URLSearchParams(location.search);
+      const $=id=>document.getElementById(id);
+      const studio=params.get('studio')==='1';
+      const categories=store.getCategories();
+      const products=store.getProducts();
+      let product=store.getProduct(params.get('id'));
+      if(!product||product.active===false)product=products.find(item=>item.active!==false)||products[0];
+      let logoAsset=null,artworkAsset=null,logoName='',previewMode='2d',viewer3d=null,threeLoadPromise=null,last3DErrorAt=0;
+      const activeObjectUrls=new Set();
+      const uploadTokens={logo:0,artwork:0};
+      if(!product){document.querySelector('main').innerHTML='<div class="empty-state">Hiện chưa có mẫu bao bì nào được đăng bán. <a class="link-green" href="category.html">Quay lại thư viện</a></div>';return;}
+      if(!studio)store.recordViewed(product.id);
+
+      const finishesByCategory={
+        box:['Cán mờ','Cán bóng','Ép kim','Phủ UV','Dập nổi'],
+        bag:['Cán mờ','Cán bóng','Ép kim','Phủ UV','Dập nổi'],
+        tube:['Cán mờ','Cán bóng','Ép kim','Phủ UV'],
+        label:['Cán mờ','Cán bóng','Phủ UV','Bế demi','Cán màng']
+      };
+      const dielineImages={
+        box:'img/dieline-box.png',
+        label:'img/dieline-label.png',
+        tube:'img/dieline-tube.png',
+        bag:'img/dieline-bag.png'
+      };
+      function blankImage(category){
+        return dielineImages[category]||dielineImages.box;
+      }
+      function setOptions(select,values,placeholder){
+        select.innerHTML=`<option value="">${placeholder}</option>${values.map(value=>`<option value="${ui.escape(value)}">${ui.escape(value)}</option>`).join('')}`;
+      }
+      function setConfigFields(){
+        const tube=studio&&product.category==='tube',label=studio&&product.category==='label';
+        $('lengthField').querySelector('span').textContent=tube?'Đường kính (mm)':'Kích thước · Dài (mm)';
+        $('widthField').hidden=tube;
+        $('heightField').hidden=label;
+        $('widthField').querySelector('span').textContent='Rộng (mm)';
+        $('heightField').querySelector('span').textContent='Cao (mm)';
+        $('length').placeholder=tube?'Nhập đường kính...':'Nhập chiều dài...';
+        $('width').placeholder='Nhập chiều rộng...';
+        $('height').placeholder='Nhập chiều cao...';
+        $('length').min='10';
+        $('width').min='10';
+        $('height').min='1';
+        const materialOptions=studio?categories.find(item=>item.key===product.category).materials:['Kraft','Ivory','Couche','Carton sóng','Decal nhựa'];
+        if(studio&&!materialOptions.includes('Mỹ thuật đen'))materialOptions.push('Mỹ thuật đen');
+        const finishOptions=studio?finishesByCategory[product.category]:['Cán mờ','Cán bóng','Ép kim','Phủ UV'];
+        if(studio){
+          $('length').value='';$('width').value='';$('height').value='';
+          $('removeEpackLogo').checked=false;
+          $('logoPlacement').value='FRONT';
+          setOptions($('material'),materialOptions,'-- Chọn chất liệu --');
+          setOptions($('finish'),finishOptions,'-- Chọn quy cách gia công --');
+          $('quantity').value='';
+        }else{
+          const defaults=product.dimensions;
+          $('length').value=defaults[0];$('width').value=defaults[1];$('height').value=defaults[2];
+          setOptions($('material'),materialOptions,'-- Chọn chất liệu --');
+          $('material').value=materialOptions.includes(product.material)?product.material:materialOptions[0];
+          setOptions($('finish'),finishOptions,'-- Chọn quy cách gia công --');
+          $('finish').value=finishOptions.includes(product.finish)?product.finish:finishOptions[0];
+          $('quantity').value='1000';
+        }
+      }
+      function renderProduct(blank=studio){
+        $('productCategory').textContent=product.categoryName;
+        $('productName').textContent=product.name;
+        $('productSelector').value=product.category;
+        $('productImage').src=blank?blankImage(product.category):product.image;
+        $('productImage').alt=blank?`Phôi trơn ${product.categoryName.toLocaleLowerCase('vi')}`:product.name;
+        $('productImage').parentElement.classList.toggle('is-blank',blank);
+        $('productRating').textContent=`★ ${product.rating}`;
+        $('reviewCount').textContent=`${product.reviews} đánh giá`;
+        $('productDescription').textContent=blank?`Bắt đầu thiết kế ${product.categoryName.toLocaleLowerCase('vi')} mới từ phôi trắng. Tùy chỉnh thông số, chọn chất liệu và tải logo thương hiệu.`:product.description;
+        $('technicalDescription').textContent=blank?'Thiết kế mới từ đầu. Vui lòng nhập thông số, chọn chất liệu và quy cách gia công phù hợp.':`${product.description} Kiểu dáng ${product.style.toLocaleLowerCase('vi')}, phù hợp cho ${product.useCases.toLocaleLowerCase('vi')}. Có thể tùy chỉnh kích thước, chất liệu và gia công theo nhu cầu.`;
+        $('discountPill').textContent=`-${product.discount}% ưu đãi`;
+        $('soldPill').textContent=`${product.sold.toLocaleString('vi-VN')} đã bán`;
+        document.querySelector('.detail-info .product-rating').hidden=blank;
+        document.querySelector('.detail-price').hidden=blank;
+        $('productMeta').hidden=blank;
+        $('productName').hidden=studio;
+        $('productSelector').hidden=!studio;
+        $('logoPolicy').hidden=false;
+        $('logoPlacementField').hidden=false;
+        $('tabReviewsButton').hidden=studio;
+        $('tabReviews').hidden=studio;
+        $('priceLabel').textContent=studio?'Giá dự kiến':'Tổng giá dự kiến theo số lượng';
+        $('logoRemovalEstimate').hidden=true;
+        $('addToCart').disabled=false;
+        $('requestQuote').disabled=false;
+        setConfigFields();
+        const specs=blank
+          ?[['Danh mục',product.categoryName],['Thiết kế','Mới từ đầu'],['Kích thước','Chưa nhập'],['Chất liệu','Chưa chọn'],['Gia công','Chưa chọn']]
+          :[['Danh mục',product.categoryName],['Kiểu dáng',product.style],['Chất liệu tham khảo',product.material],['Gia công tham khảo',product.finish],['Định lượng',`${product.gsm} gsm`],['Kích thước mẫu',`${product.dimensions.join(' × ')} mm`]];
+        $('specTable').innerHTML=specs.map(([label,value])=>`<tr><th>${ui.escape(label)}</th><td>${ui.escape(value)}</td></tr>`).join('');
+        updatePrice();
+        updateBrandPreviews();
+        renderRelated();
+      }
+      function renderRelated(){
+        const relatedIds=product.category==='box'?['bag-2','label-4','label-1']:product.category==='bag'?['box-1','label-4','box-2']:product.category==='tube'?['label-1','bag-2','box-1']:['box-1','bag-2','tube-1'];
+        const related=relatedIds.map(id=>store.getProduct(id)).filter(item=>item&&item.active!==false&&item.id!==product.id);
+        $('relatedProducts').innerHTML=related.map(item=>ui.productCard(item)).join('')||'<div class="empty-state">Chưa có gợi ý sản phẩm liên quan.</div>';
+      }
+      function sync3DPreview(){
+        if(viewer3d){
+          const config=currentConfig();
+          window.EPackPreview3D.update3DModel(
+            product.category,
+            config.dimensions,
+            config.material,
+            config.artworkFileUrl,
+            config.logoUrl,
+            config.logoPlacement,
+            config.hideEpackMark
+          );
+        }
+      }
+      function updateBrandPreviews(){
+        const removeEpackLogo=$('removeEpackLogo').checked;
+        const hasUserLogo=Boolean(logoAsset);
+        $('detailPreview').classList.toggle('has-user-logo',hasUserLogo);
+        $('detailPreview').classList.toggle('logo-placement-top', $('logoPlacement').value==='TOP_LID');
+        $('detailPreview').classList.toggle('epack-logo-removed',removeEpackLogo);
+        $('epackLogoPreview').hidden=removeEpackLogo||previewMode==='3d';
+        $('logoPreview').hidden=!logoAsset||previewMode==='3d';
+        $('artworkPreview').hidden=!artworkAsset||previewMode==='3d';
+      }
+      function persistentFileUrl(url){
+        return typeof url==='string'&&!url.startsWith('blob:')?url:'';
+      }
+      function savedConfig(config){
+        return {
+          ...config,
+          logoUrl:persistentFileUrl(config.logoUrl),
+          artworkFileUrl:persistentFileUrl(config.artworkFileUrl),
+          logoThumbnailUrl:logoAsset?.thumbnailUrl||'',
+          artworkThumbnailUrl:artworkAsset?.thumbnailUrl||''
+        };
+      }
+      function saveCurrentDesign(config){
+        const saved=savedConfig(config);
+        return store.saveDesign({
+          productId:product.id,
+          name:product.name,
+          logoPlacement:saved.logoPlacement,
+          hideEpackMark:saved.hideEpackMark,
+          artworkFileUrl:saved.artworkFileUrl,
+          artworkThumbnailUrl:saved.artworkThumbnailUrl,
+          logoThumbnailUrl:saved.logoThumbnailUrl,
+          config:{...saved,logoData:''}
+        });
+      }
+      function loadClassicScript(url){
+        return new Promise((resolve,reject)=>{
+          const script=document.createElement('script');
+          script.src=url;
+          script.async=true;
+          script.onload=()=>resolve();
+          script.onerror=()=>{
+            script.remove();
+            reject(new Error(`Không tải được thư viện từ ${url}`));
+          };
+          document.head.append(script);
+        });
+      }
+      async function loadThreeResource(path,ready){
+        const cdns=['https://cdn.jsdelivr.net/npm/three@0.128.0/','https://unpkg.com/three@0.128.0/'];
+        let lastError;
+        for(const cdn of cdns){
+          try{
+            await loadClassicScript(`${cdn}${path}`);
+            if(ready())return;
+            lastError=new Error(`Thư viện không khởi tạo sau khi tải từ ${cdn}`);
+          }catch(error){
+            lastError=error;
+          }
+        }
+        throw lastError||new Error('Không tải được thư viện Three.js.');
+      }
+      async function ensureThreeLoaded(){
+        if(window.THREE?.OrbitControls)return;
+        if(!threeLoadPromise){
+          threeLoadPromise=(async()=>{
+            if(!window.THREE)await loadThreeResource('build/three.min.js',()=>Boolean(window.THREE?.WebGLRenderer));
+            if(!window.THREE?.OrbitControls)await loadThreeResource('examples/js/controls/OrbitControls.js',()=>Boolean(window.THREE?.OrbitControls));
+          })().catch(error=>{
+            threeLoadPromise=null;
+            throw error;
+          });
+        }
+        await threeLoadPromise;
+      }
+      async function setPreviewMode(mode){
+        if(mode==='3d'&&studio&&!viewer3d){
+          $('preview3DButton').disabled=true;
+          try{
+            await ensureThreeLoaded();
+            viewer3d=window.EPackPreview3D.init3DViewer('preview3DViewer');
+          }catch(error){
+            console.error('E-PACK: Không thể khởi tạo chế độ xem trước 3D.',error);
+            const reason=/webgl|context/i.test(String(error.message))
+              ?'Chrome không tạo được WebGL context. Hãy bật Hardware acceleration trong cài đặt trình duyệt.'
+              :'Không tải được Three.js từ CDN. Hãy kiểm tra kết nối Internet hoặc thử lại sau.';
+            if(Date.now()-last3DErrorAt>2500)ui.toast(reason,true);
+            last3DErrorAt=Date.now();
+            $('preview3DButton').disabled=false;
+            mode='2d';
+          }
+        }
+        previewMode=mode;
+        const is3d=previewMode==='3d';
+        $('preview2DButton').setAttribute('aria-pressed',String(!is3d));
+        $('preview3DButton').setAttribute('aria-pressed',String(is3d));
+        $('productImage').hidden=is3d;
+        $('logoPreview').hidden=is3d||!logoAsset;
+        $('preview3DViewer').hidden=!is3d;
+        $('reset3DView').hidden=!is3d;
+        $('preview3DHint').hidden=!is3d;
+        updateBrandPreviews();
+        if(viewer3d){
+          viewer3d.setActive(is3d);
+          if(is3d)sync3DPreview();
+        }
+        $('preview3DButton').disabled=false;
+      }
+      if(studio){
+        $('previewModeToggle').hidden=false;
+        $('productSelector').innerHTML=categories.map(item=>`<option value="${item.key}">${ui.escape(item.name)}</option>`).join('');
+        $('productSelector').addEventListener('change',event=>{
+          const next=products.find(item=>item.category===event.target.value&&item.active!==false);
+          if(!next)return;
+          product=next;logoAsset=null;artworkAsset=null;logoName='';
+          $('logoPreview').hidden=true;$('logoPreview').removeAttribute('src');
+          $('artworkPreview').hidden=true;$('artworkPreview').removeAttribute('src');
+          $('logoFileName').textContent='';$('logoInput').value='';
+          $('artworkFileName').textContent='';$('artworkInput').value='';
+          renderProduct(true);
+        });
+        $('preview2DButton').addEventListener('click',()=>{void setPreviewMode('2d');});
+        $('preview3DButton').addEventListener('click',()=>{void setPreviewMode('3d');});
+        $('reset3DView').addEventListener('click',()=>viewer3d?.resetView());
+      }
+      window.addEventListener('epack:preview3d-error',event=>ui.toast(event.detail.message,true));
+      function dimensionsAreValid(){
+        const inputs=product.category==='tube'?[$('length'),$('height')]:product.category==='label'?[$('length'),$('width')]:[$('length'),$('width'),$('height')];
+        return inputs.every(input=>Number(input.value)>=Number(input.min||1));
+      }
+      function currentConfig(){
+        let dimensions;
+        if(studio&&product.category==='tube')dimensions=[Number($('length').value),Number($('length').value),Number($('height').value)];
+        else if(studio&&product.category==='label')dimensions=[Number($('length').value),Number($('width').value),1];
+        else dimensions=[$('length').value,$('width').value,$('height').value].map(Number);
+        if(!studio)dimensions=dimensions.map((value,index)=>Math.max(index===2?1:10,value||product.dimensions[index]));
+        const hideEpackMark=$('removeEpackLogo').checked;
+        return {
+          dimensions,
+          material:$('material').value,
+          finish:$('finish').value,
+          quantity:Number($('quantity').value),
+          logoName,
+          logoFileName:logoAsset?.fileName||'',
+          logoUrl:logoAsset?.fileUrl||'',
+          logoThumbnailUrl:logoAsset?.thumbnailUrl||'',
+          artworkFileName:artworkAsset?.fileName||'',
+          artworkFileUrl:artworkAsset?.fileUrl||'',
+          artworkThumbnailUrl:artworkAsset?.thumbnailUrl||'',
+          logoPlacement:$('logoPlacement').value,
+          hideEpackMark,
+          removeEpackLogo:hideEpackMark
+        };
+      }
+      function updatePrice(){
+        const config=currentConfig();
+        sync3DPreview();
+        const valid=!studio||(dimensionsAreValid()&&config.material&&config.finish&&config.quantity>0);
+        $('addToCart').disabled=!valid;
+        $('requestQuote').disabled=!valid;
+        if(!valid){
+          $('unitPrice').textContent='0đ';
+          $('totalPrice').textContent='0đ';
+          $('unitEstimate').textContent='Vui lòng chọn đủ thông số và phương án logo để tính giá dự kiến.';
+          $('logoRemovalEstimate').hidden=true;
+          return;
+        }
+        const result=store.pricing({productId:product.id,quantity:config.quantity,config});
+        $('unitPrice').textContent=`${ui.money(result.unit)}`;
+        $('totalPrice').textContent=ui.money(result.totalWithLogoRemovalFee);
+        $('unitEstimate').textContent=`${config.quantity.toLocaleString('vi-VN')} sản phẩm · ${ui.money(result.unit)} / sản phẩm`;
+        $('logoRemovalEstimate').hidden=!result.whiteLabelFee;
+        $('logoRemovalEstimate').textContent=result.whiteLabelFee
+          ?`Phụ phí bỏ logo E-PACK (White-label): +${ui.money(result.whiteLabelFee)}`
+          :'';
+      }
+      ['length','width','height','material','quantity','finish'].forEach(id=>$(id).addEventListener('input',updatePrice));
+      $('material').addEventListener('change',()=>{
+        const preview=$('detailPreview');
+        preview.classList.remove('is-sheening');
+        void preview.offsetWidth;
+        preview.classList.add('is-sheening');
+        window.setTimeout(()=>preview.classList.remove('is-sheening'),900);
+      });
+      $('logoPolicy').addEventListener('change',()=>{updateBrandPreviews();updatePrice();});
+      $('logoPlacement').addEventListener('change',()=>{updateBrandPreviews();sync3DPreview();});
+      $('addToCart').addEventListener('click',()=>{
+        const config=currentConfig();
+        const design=saveCurrentDesign(config);
+        store.addToCart(product.id,{...config,savedDesignId:design.id});
+        ui.toast('Đã thêm mẫu và thông số vào giỏ hàng.');
+      });
+      const rfqDialog=$('rfqDialog');
+      $('rfqNeededBy').min=new Date().toISOString().slice(0,10);
+      $('closeRfqDialog').addEventListener('click',()=>rfqDialog.close());
+      $('requestQuote').addEventListener('click',()=>{
+        const config=currentConfig();
+        const whiteLabelFee=ui.money(window.EPackBusinessRules.pricing.WHITE_LABEL_FEE);
+        $('rfqSummary').textContent=`${product.name} · ${config.dimensions.join(' × ')} mm · ${config.material} · ${config.quantity.toLocaleString('vi-VN')} sản phẩm · ${config.hideEpackMark?`White-label (+${whiteLabelFee})`:'Giữ dấu ấn Powered by E-PACK'}`;
+        $('rfqNeededBy').value='';
+        $('rfqNotes').value='';
+        rfqDialog.showModal();
+      });
+      $('rfqForm').addEventListener('submit',async event=>{
+        event.preventDefault();
+        const config=currentConfig();
+        try{
+          const design=saveCurrentDesign(config);
+          const rfq=await window.EPackApiService.createRfq({
+            productId:product.id,
+            savedDesignId:design.id,
+            productName:product.name,
+            productCategory:product.category,
+            minOrderQuantity:product.minOrderQuantity,
+            dimensions:{length:config.dimensions[0],width:config.dimensions[1],height:config.dimensions[2]},
+            material:config.material,
+            finish:config.finish,
+            quantity:config.quantity,
+            logoUrl:persistentFileUrl(config.logoUrl),
+            logoFileName:config.logoFileName,
+            artworkFileUrl:persistentFileUrl(config.artworkFileUrl),
+            artworkFileName:config.artworkFileName,
+            logoPlacement:config.logoPlacement,
+            hideEpackMark:config.hideEpackMark,
+            removeEpackLogo:config.hideEpackMark,
+            logoThumbnailUrl:config.logoThumbnailUrl,
+            artworkThumbnailUrl:config.artworkThumbnailUrl,
+            neededBy:$('rfqNeededBy').value,
+            notes:$('rfqNotes').value.trim()
+          });
+          rfqDialog.close();
+          ui.toast(`Đã gửi yêu cầu ${rfq.id}. Theo dõi trong Dashboard khách hàng.`);
+        }catch(error){
+          ui.toast(error.message,true);
+        }
+      });
+      async function previewFile(file,assetType){
+        if(!file)return;
+        const token=++uploadTokens[assetType];
+        const isLogo=assetType==='logo';
+        const status=$(`${assetType}FileName`);
+        status.textContent=`Đang xử lý ${file.name}...`;
+        try{
+          const asset=await window.EPackUploadService.uploadDesignAsset(file,assetType);
+          if(token!==uploadTokens[assetType]){
+            if(asset.fileUrl.startsWith('blob:'))URL.revokeObjectURL(asset.fileUrl);
+            return;
+          }
+          if(asset.fileUrl.startsWith('blob:'))activeObjectUrls.add(asset.fileUrl);
+          if(isLogo){
+            logoAsset=asset;
+            logoName=asset.fileName;
+            $('logoPreview').src=asset.fileUrl;
+          }else{
+            artworkAsset=asset;
+            $('artworkPreview').src=asset.fileUrl;
+          }
+          status.textContent=`Đã tải: ${asset.fileName}`;
+          updateBrandPreviews();
+          sync3DPreview();
+          updatePrice();
+        }catch(error){
+          status.textContent='';
+          if(isLogo){logoAsset=null;logoName='';}
+          else artworkAsset=null;
+          updateBrandPreviews();
+          sync3DPreview();
+          ui.toast(error.message,true);
+        }
+      }
+      $('logoInput').addEventListener('change',event=>void previewFile(event.target.files[0],'logo'));
+      $('artworkInput').addEventListener('change',event=>void previewFile(event.target.files[0],'artwork'));
+      const upload=$('uploadArea');
+      upload.addEventListener('dragenter',event=>{event.preventDefault();upload.classList.add('is-dragover');});
+      upload.addEventListener('dragover',event=>{event.preventDefault();upload.classList.add('is-dragover');});
+      upload.addEventListener('dragleave',event=>{if(!upload.contains(event.relatedTarget))upload.classList.remove('is-dragover');});
+      upload.addEventListener('drop',event=>{event.preventDefault();upload.classList.remove('is-dragover');void previewFile(event.dataTransfer.files[0],'logo');});
+
+      const tabButtons=[$('tabSpecsButton'),$('tabReviewsButton')];
+      tabButtons.forEach(button=>button.addEventListener('click',()=>{
+        tabButtons.forEach(tab=>tab.setAttribute('aria-selected',String(tab===button)));
+        $('tabSpecs').hidden=button.id!=='tabSpecsButton';$('tabReviews').hidden=button.id!=='tabReviewsButton';
+      }));
+      function restoreQuickStudio(){
+        let savedState;
+        try{
+          const serialized=sessionStorage.getItem('epack_quick_studio');
+          if(!serialized)return;
+          savedState=JSON.parse(serialized);
+        }catch(error){
+          console.error('E-PACK: Không thể đọc trạng thái Studio Nhanh đã lưu.',error);
+          ui.toast('Không thể đọc mẫu đã lưu từ Studio Nhanh.',true);
+          return;
+        }
+        const materialNames={kraft:'Kraft',ivory:'Ivory',black:'Mỹ thuật đen'};
+        if(!savedState||!['box','bag','tube','label'].includes(savedState.structure)
+          ||!materialNames[savedState.material]||typeof savedState.hasLogo!=='boolean'){
+          ui.toast('Trạng thái Studio Nhanh đã lưu không hợp lệ.',true);
+          return;
+        }
+        const restoredProduct=products.find(item=>item.category===savedState.structure&&item.active!==false);
+        if(!restoredProduct){
+          ui.toast('Không tìm thấy cấu trúc bao bì đã chọn trong Studio Nhanh.',true);
+          return;
+        }
+        const dimensionValues=String(savedState.dimensions||'').match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
+        const requiredDimensions=savedState.structure==='label'?2:3;
+        if(dimensionValues.length<requiredDimensions||dimensionValues.slice(0,requiredDimensions).some(value=>!Number.isFinite(value)||value<=0)){
+          ui.toast('Kích thước mẫu đã lưu không hợp lệ.',true);
+          return;
+        }
+        let logoUrl='';
+        if(savedState.hasLogo){
+          if(savedState.logoData==='sample')logoUrl='img/epack-logo.png';
+          else if(typeof savedState.logoData==='string'&&savedState.logoData.startsWith('data:image/'))logoUrl=savedState.logoData;
+          else{
+            ui.toast('Không tìm thấy dữ liệu logo của mẫu đã lưu.',true);
+            return;
+          }
+        }
+        if(product.category!==restoredProduct.category){
+          product=restoredProduct;
+          renderProduct(true);
+        }
+        $('productSelector').value=product.category;
+        if(savedState.structure==='tube'){
+          $('length').value=dimensionValues[0];
+          $('height').value=dimensionValues[2];
+        }else if(savedState.structure==='label'){
+          $('length').value=dimensionValues[0];
+          $('width').value=dimensionValues[1];
+        }else{
+          $('length').value=dimensionValues[0];
+          $('width').value=dimensionValues[1];
+          $('height').value=dimensionValues[2];
+        }
+        $('material').value=materialNames[savedState.material];
+        $('technicalDescription').textContent='Thiết kế mới từ đầu. Đã áp dụng kích thước và chất liệu từ Studio Nhanh; hãy tiếp tục chọn gia công và số lượng.';
+        $('specTable').innerHTML=[
+          ['Danh mục',product.categoryName],
+          ['Thiết kế','Mới từ đầu'],
+          ['Kích thước',`${dimensionValues.slice(0,requiredDimensions).join(' × ')} mm`],
+          ['Chất liệu',materialNames[savedState.material]],
+          ['Gia công','Chưa chọn']
+        ].map(([label,value])=>`<tr><th>${ui.escape(label)}</th><td>${ui.escape(value)}</td></tr>`).join('');
+        if(savedState.hasLogo){
+          logoAsset={fileUrl:logoUrl,thumbnailUrl:logoUrl};
+          logoName=savedState.logoData==='sample'?'Logo mẫu E-PACK':'Logo đã tải từ Studio Nhanh';
+          $('logoPreview').src=logoUrl;
+          $('logoFileName').textContent=logoName;
+        }
+        updateBrandPreviews();
+        updatePrice();
+      }
+      function restoreSavedDesign(){
+        const designId=params.get('designId');
+        if(!designId)return false;
+        const design=store.getDesigns().find(item=>item.id===designId);
+        if(!design){ui.toast('Không tìm thấy mẫu thiết kế hoặc bạn không có quyền truy cập.',true);return true;}
+        const restoredProduct=store.getProduct(design.productId);
+        const config=design.config||{};
+        if(!restoredProduct||restoredProduct.active===false||!Array.isArray(config.dimensions)||config.dimensions.length!==3){
+          ui.toast('Cấu hình thiết kế đã lưu không hợp lệ.',true);
+          return true;
+        }
+        product=restoredProduct;
+        renderProduct(true);
+        if(product.category==='tube'){
+          $('length').value=config.dimensions[0];
+          $('height').value=config.dimensions[2];
+        }else if(product.category==='label'){
+          $('length').value=config.dimensions[0];
+          $('width').value=config.dimensions[1];
+        }else{
+          $('length').value=config.dimensions[0];
+          $('width').value=config.dimensions[1];
+          $('height').value=config.dimensions[2];
+        }
+        if([...$('material').options].some(option=>option.value===config.material))$('material').value=config.material;
+        if([...$('finish').options].some(option=>option.value===config.finish))$('finish').value=config.finish;
+        $('quantity').value=Number(config.quantity)||1000;
+        $('logoPlacement').value=['TOP_LID','FRONT'].includes(config.logoPlacement)?config.logoPlacement:'FRONT';
+        $('removeEpackLogo').checked=config.hideEpackMark===true||config.removeEpackLogo===true;
+        const logoUrl=config.logoUrl||design.logoThumbnailUrl||'';
+        if(logoUrl){
+          logoAsset={fileUrl:logoUrl,thumbnailUrl:design.logoThumbnailUrl||logoUrl,fileName:config.logoFileName||'Logo đã lưu'};
+          logoName=config.logoName||logoAsset.fileName;
+          $('logoPreview').src=logoUrl;
+          $('logoFileName').textContent=logoAsset.fileName;
+        }
+        const artworkUrl=config.artworkFileUrl||design.artworkThumbnailUrl||'';
+        if(artworkUrl){
+          artworkAsset={fileUrl:artworkUrl,thumbnailUrl:design.artworkThumbnailUrl||artworkUrl,fileName:config.artworkFileName||'Artwork đã lưu'};
+          $('artworkPreview').src=artworkUrl;
+          $('artworkFileName').textContent=artworkAsset.fileName;
+        }
+        updateBrandPreviews();
+        updatePrice();
+        return true;
+      }
+      document.addEventListener('DOMContentLoaded',()=>{
+        if(!restoreSavedDesign())restoreQuickStudio();
+      },{once:true});
+      renderProduct(studio);
+      if(studio)void setPreviewMode('2d');
+      if(studio)$('productSelector').focus();
+      window.addEventListener('pagehide',()=>{
+        activeObjectUrls.forEach(url=>URL.revokeObjectURL(url));
+        activeObjectUrls.clear();
+      },{once:true});
+      window.addEventListener('epack:store-change',event=>{if(event.detail&&event.detail.key==='products'&&!studio){product=store.getProduct(product.id)||store.getProducts()[0];renderProduct(false);}});
+    })();
+  </script>
+</body>
+</html>

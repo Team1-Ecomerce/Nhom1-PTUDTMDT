@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <title>Chương trình khuyến mãi — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=flash-marquee-2">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="wrap section promotions-page">
+    <header class="page-head">
+      <span class="eyebrow"><i></i> Ưu đãi E-PACK</span>
+      <h1>Chương trình khuyến mãi</h1>
+      <p>Tìm mã phù hợp cho đơn hàng bao bì của bạn.</p>
+    </header>
+    <div class="promotions-toolbar">
+      <label class="field"><span>Tìm chương trình</span><input id="promotionSearch" type="search" placeholder="Tên ưu đãi hoặc mã khuyến mãi"></label>
+      <label class="field"><span>Trạng thái</span>
+        <select id="promotionStatus">
+          <option value="all">Tất cả</option>
+          <option value="active">Đang áp dụng</option>
+          <option value="inactive">Hết hiệu lực</option>
+        </select>
+      </label>
+    </div>
+    <p id="promotionCount" class="muted small" aria-live="polite"></p>
+    <div class="promotions-grid" id="promotionGrid"></div>
+  </main>
+  <div id="siteFooter"></div>
+  <div id="aiWidget"></div>
+  <script src="js/businessRules/authRules.js"></script><script src="js/businessRules/pricingRules.js"></script><script src="js/businessRules/rfqOrderRules.js"></script><script src="js/businessRules/matchingRules.js"></script><script src="js/data/vouchers.js"></script><script src="js/businessRules/voucherRules.js"></script><script src="js/businessRules/index.js"></script><script src="js/mockDb.js"></script><script src="js/store.js"></script>
+  <script src="js/app.js"></script><script src="js/data/promotions.js"></script><script src="js/promotionsPage.js"></script>
+</body>
+</html>

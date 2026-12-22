@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <title>Admin &amp; Xưởng in — E-PACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+  <script src="js/businessRules/authRules.js"></script><script src="js/businessRules/pricingRules.js"></script><script src="js/businessRules/rfqOrderRules.js"></script><script src="js/businessRules/matchingRules.js"></script><script src="js/businessRules/index.js"></script><script src="js/mockDb.js"></script>
+  <script>
+    if(window.EPackMockDb.getSession()?.role!=='Admin'){
+      window.EPackMockDb.setReturnTo('admin-dashboard.html');
+      window.location.replace('register.html?login=1');
+    }
+  </script>
+  <style>
+    :root {
+      --color-primary: #1B4332;
+      --color-secondary: #A67C52;
+      --color-bg-page: #F8F6F0;
+      --color-bg-card: #FFFFFF;
+      --color-border: #E5E7EB;
+      --color-text-main: #1F2937;
+      --color-success: #2D6A4F;
+      --color-warning: #D97706;
+      --color-error: #DC2626;
+      --font-family-base: 'Inter', sans-serif;
+      --font-size-h1: 32px;
+      --font-size-h2: 20px;
+      --font-size-body: 14px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+    body{margin:0;background:var(--color-bg-page);color:var(--color-text-main);font:400 var(--font-size-body)/1.55 var(--font-family-base)}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .topbar{background:var(--color-primary);color:#fff}
+    .topbar-inner{width:min(1440px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;gap:26px}
+    .brand-logo{flex:none;display:flex;align-items:center}
+    .brand-logo-image{display:block;width:150px;height:46px;border-radius:4px;background:var(--color-bg-page);object-fit:contain}
+    .nav-tabs{display:flex;align-self:stretch;align-items:stretch;gap:2px;min-width:0}
+    .nav-tabs a{position:relative;display:flex;align-items:center;padding:0 12px;color:#e0e9e4;font-size:11px;font-weight:500;white-space:nowrap}
+    .nav-tabs a:hover,.nav-tabs a[aria-current=page]{color:#fff}
+    .nav-tabs a[aria-current=page]::after{position:absolute;right:12px;bottom:0;left:12px;height:3px;border-radius:3px 3px 0 0;background:#f3d9a8;content:""}
+    .nav-tabs .count{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;border-radius:99px;background:var(--color-error);padding:0 5px;color:#fff;font-size:10px;font-weight:700}
+    .nav-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+    .quick-search{width:205px;border:1px solid #ffffff45;border-radius:8px;background:#ffffff12;padding:9px 11px;color:#fff;font-size:10px}
+    .quick-search::placeholder{color:#d6e4dc}
+    .account{border:1px solid #ffffff45;border-radius:8px;background:#ffffff12;padding:9px 11px;color:#fff;font-size:10px;font-weight:600;white-space:nowrap}
+    .main{width:min(1440px,calc(100% - 48px));margin:auto;padding:30px 0 42px}
+    .page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:21px}
+    h1{margin:0;color:var(--color-text-main);font-size:var(--font-size-h1);font-weight:700;letter-spacing:-.04em;line-height:1.2}
+    .page-heading p{margin:7px 0 0;color:#6b7280;font-size:12px}
+    .heading-actions{display:flex;align-items:center;gap:9px}
+    .date-filter,.button{min-height:38px;border:1px solid var(--color-border);border-radius:8px;background:#fff;padding:0 12px;color:var(--color-text-main);font-size:10px;font-weight:600}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-color:transparent;padding:0 14px}
+    .button-primary{background:var(--color-primary);color:#fff}
+    .button-kraft{background:var(--color-secondary);color:#fff}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .card{min-width:0;border:1px solid var(--color-border);border-radius:11px;background:var(--color-bg-card);box-shadow:0 3px 12px #1f293708}
+    .kpi{padding:17px 18px}
+    .kpi-label{display:block;color:#6b7280;font-size:9px;font-weight:700;letter-spacing:.075em}
+    .kpi-value-row{display:flex;align-items:center;gap:8px;margin:10px 0 5px}
+    .kpi-value{overflow:hidden;color:var(--color-text-main);font-size:21px;font-weight:700;letter-spacing:-.04em;text-overflow:ellipsis;white-space:nowrap}
+    .kpi-product{font-size:16px}
+    .pill{flex:none;display:inline-flex;align-items:center;border-radius:99px;background:#e8f3ec;padding:4px 8px;color:var(--color-success);font-size:9px;font-weight:700;white-space:nowrap}
+    .pill-warning{background:#fff3dd;color:var(--color-warning)}
+    .kpi-note{color:#7b8490;font-size:10px}
+    .middle-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:17px}
+    .panel{padding:18px}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}
+    h2{margin:0;color:var(--color-text-main);font-size:var(--font-size-h2);font-weight:600;letter-spacing:-.025em}
+    .panel-subtitle{margin:4px 0 0;color:#7b8490;font-size:10px}
+    .year-total{text-align:right;color:#7b8490;font-size:9px}
+    .year-total strong{display:block;color:var(--color-primary);font-size:15px}
+    .chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:10px;height:205px;padding:12px 4px 0;border-bottom:1px solid var(--color-border)}
+    .chart-month{display:flex;height:100%;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;color:#838b96;font-size:9px}
+    .chart-bar-wrap{display:flex;width:100%;height:160px;align-items:flex-end;justify-content:center}
+    .chart-bar{width:min(24px,74%);min-height:4px;border-radius:5px 5px 0 0;background:var(--color-primary)}
+    .chart-bar.low{opacity:.42}
+    .rfq-table,.orders-table{width:100%;border-collapse:collapse}
+    .rfq-table th,.orders-table th{padding:9px 8px;background:#fafaf8;color:#7b8490;text-align:left;font-size:8px;font-weight:700;letter-spacing:.045em}
+    .rfq-table td{padding:11px 8px;border-bottom:1px solid #f0f1ee;font-size:10px}
+    .rfq-table tr:last-child td{border-bottom:0}
+    .rfq-code{color:var(--color-primary);font-weight:700}
+    .status{display:inline-flex;border-radius:99px;background:#fff3dd;padding:4px 8px;color:var(--color-warning);font-size:8px;font-weight:700;white-space:nowrap}
+    .status[data-status="Đang báo giá"]{background:#eef2ff;color:#4f46e5}
+    .status[data-status="Đã duyệt"]{background:#e8f3ec;color:var(--color-success)}
+    .all-link{display:inline-block;margin-top:10px;color:var(--color-primary);font-size:10px;font-weight:700}
+    .orders-section{margin-top:17px}
+    .orders-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-2px 0 14px}
+    .order-filter{min-height:35px;border:1px solid var(--color-border);border-radius:7px;background:#fff;padding:0 10px;color:#4b5563;font-size:10px}
+    .orders-wrap{overflow:auto}
+    .orders-table{min-width:1030px}
+    .orders-table th{padding:11px 9px}
+    .orders-table td{padding:12px 9px;border-bottom:1px solid #f0f1ee;font-size:10px;vertical-align:middle}
+    .orders-table tr:last-child td{border-bottom:0}
+    .orders-table .order-number{display:block;color:var(--color-primary);font-weight:700}
+    .orders-table .subtext{display:block;margin-top:3px;color:#8a919b;font-size:9px}
+    .check-cell{width:34px}
+    .check-cell input{width:14px;height:14px;accent-color:var(--color-primary)}
+    .spec{max-width:245px;color:#59616b}
+    .amount{font-weight:700;white-space:nowrap}
+    .status[data-status="Kiểm tra CMYK"]{background:#feecec;color:var(--color-error)}
+    .status[data-status="Đã duyệt file"],.status[data-status="Đang sản xuất"]{background:#e8f3ec;color:var(--color-success)}
+    .row-actions{display:flex;gap:9px;white-space:nowrap}
+    .row-actions button{border:0;background:none;padding:0;color:var(--color-primary);font-size:9px;font-weight:600}
+    .row-actions button.cmyk{color:var(--color-error)}
+    .empty-row{text-align:center;color:#7b8490}
+    .member-count{color:var(--color-primary);font-weight:700}
+    .member-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:210px}
+    .member-actions button{min-height:29px;border:1px solid var(--color-border);border-radius:6px;background:#fff;padding:4px 8px;color:var(--color-primary);font-size:9px;font-weight:600}
+    .member-actions button[data-delete-member]{border-color:#fecaca;color:var(--color-error)}
+    .member-password{font-family:ui-monospace,Consolas,monospace}
+    .site-footer{position:relative;z-index:0;margin-top:64px;background:var(--color-primary);padding:48px 0 0;color:#fff}
+    .footer-wrap{width:min(1440px,calc(100% - 48px));margin:auto}
+    .footer-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.25fr;gap:30px;padding-bottom:34px}
+    .footer-column{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:10px}
+    .footer-column h2,.footer-column h3{margin:0 0 5px;color:#fff;font-size:13px;font-weight:600;line-height:1.4}
+    .footer-column h3{margin:9px 0 0;font-size:10px}
+    .footer-column>a:not(.brand-logo){color:#ffffffcc;font-size:10px;transition:color .16s}
+    .footer-column>a:not(.brand-logo):hover,.footer-contact a:hover,.footer-bottom a:hover{color:#fff}
+    .footer-link-featured{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .footer-contact{display:grid;gap:9px;margin:5px 0 0;padding:0;list-style:none;color:#ffffffcc;font-size:9px}
+    .footer-contact li{display:flex;align-items:flex-start;gap:8px}
+    .footer-contact li>span:first-child{width:14px;flex:none;color:#fff;text-align:center}
+    .footer-contact a{color:inherit;transition:color .16s}
+    .newsletter-form{display:flex;width:100%;max-width:290px;gap:5px}
+    .newsletter-form input{width:100%;min-width:0;height:38px;border:1px solid #ffffffaa;border-radius:8px;background:#fff;padding:0 10px;color:#1f2937;font-size:10px}
+    .newsletter-form input:focus{outline:3px solid #ffffff55;outline-offset:1px}
+    .newsletter-form button{display:grid;flex:none;place-items:center;width:40px;height:38px;border:0;border-radius:8px;background:var(--color-secondary);color:#fff;font-size:21px}
+    .newsletter-status{min-height:14px;margin:-5px 0 0;color:#fff;font-size:9px}
+    .payment-badges{display:flex;flex-wrap:wrap;gap:5px}
+    .payment-badges>span{display:inline-flex;min-height:24px;align-items:center;justify-content:center;gap:4px;border:1px solid #ffffff50;border-radius:5px;background:#fff;padding:3px 6px;color:#1f2937;font-size:8px;font-weight:700}
+    .payment-mastercard i{width:14px;height:9px;border-radius:50%;background:linear-gradient(90deg,#eb001b 0 50%,#f79e1b 50%)}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;border-top:1px solid #ffffff26;color:#ffffffcc;font-size:9px}
+    .footer-bottom nav{display:flex;align-items:center;gap:9px}
+    .footer-bottom a{color:inherit;transition:color .16s}
+    .notice{position:fixed;right:20px;bottom:20px;z-index:5;max-width:360px;border-radius:9px;background:var(--color-primary);padding:12px 16px;color:#fff;font-size:11px;box-shadow:0 8px 25px #0002}
+    @media(max-width:1120px){.topbar-inner{flex-wrap:wrap;gap:12px;padding:12px 0}.nav-tabs{order:3;width:100%;overflow:auto;min-height:42px}.nav-tools{margin-left:auto}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.topbar-inner,.main,.footer-wrap{width:calc(100% - 30px)}.page-heading{align-items:flex-start;flex-direction:column}.heading-actions{width:100%;flex-wrap:wrap}.middle-grid{grid-template-columns:1fr}.chart{gap:5px;height:175px}.chart-bar-wrap{height:130px}.rfq-table td,.rfq-table th{padding-inline:5px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding:13px 0}}
+    @media(max-width:480px){.kpi-grid{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:13px}.kpi-value{font-size:16px}.kpi-product{font-size:13px}.nav-tools{width:100%}.quick-search{flex:1;min-width:0}.account{font-size:9px}.main{padding-top:23px}h1{font-size:26px}.date-filter,.heading-actions .button{flex:1}.panel{padding:13px}.chart{gap:3px}.chart-month{font-size:8px}.chart-bar{width:70%}.panel-head{gap:6px}.year-total strong{font-size:12px}.footer-wrap{width:calc(100% - 30px)}.footer-grid{grid-template-columns:1fr;gap:24px}.footer-column{max-width:340px}.footer-bottom nav{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-logo" href="index.html" aria-label="E-PACK, về trang chủ"><img class="brand-logo-image" src="img/logo.jpg" alt=""></a>
+      <nav class="nav-tabs" aria-label="Điều hướng quản trị">
+        <a href="admin-dashboard.html" aria-current="page">Tổng quan</a>
+        <a href="#production-orders">Đơn hàng sản xuất</a>
+        <a href="#recent-rfqs">Yêu cầu báo giá (RFQ) <span class="count">5</span></a>
+        <a href="supplier-dashboard.html">Quản lý xưởng in</a>
+        <a href="buyer-dashboard.html">Khách hàng B2B</a>
+        <a href="#members">Thành viên &amp; Nhà cung ứng</a>
+      </nav>
+      <div class="nav-tools">
+        <input class="quick-search" id="quickSearch" type="search" placeholder="Tìm mã đơn, khách hàng..." aria-label="Tìm mã đơn hoặc khách hàng">
+        <a class="account" href="admin.html">QT Quản trị Xưởng #01 ▾</a>
+      </div>
+    </div>
+  </header>
+  <main class="main">
+    <section class="page-heading">
+      <div><h1>Tổng quan hoạt động sản xuất &amp; kinh doanh</h1><p>Theo dõi doanh thu, yêu cầu báo giá và tiến độ xưởng in.</p></div>
+      <div class="heading-actions">
+        <label class="sr-only" for="monthFilter">Thời gian</label>
+        <select class="date-filter" id="monthFilter" aria-label="Lọc thời gian"><option>Thời gian: Tháng 12 / 2026</option></select>
+        <button class="button button-primary" type="button" id="exportReport">＋ Xuất báo cáo Excel</button>
+      </div>
+    </section>
+    <section class="kpi-grid" aria-label="Chỉ số kinh doanh">
+      <article class="card kpi"><span class="kpi-label">DOANH THU THÁNG NÀY</span><div class="kpi-value-row"><strong class="kpi-value" id="kpiRevenue"></strong><span class="pill" id="revenueChange"></span></div><div class="kpi-note" id="revenueCompare"></div></article>
+      <article class="card kpi"><span class="kpi-label">ĐƠN HÀNG MỚI</span><div class="kpi-value-row"><strong class="kpi-value" id="kpiOrders"></strong><span class="pill">Đang chạy</span></div><div class="kpi-note" id="productionQuantity"></div></article>
+      <article class="card kpi"><span class="kpi-label">SẢN PHẨM BÁN CHẠY</span><div class="kpi-value-row"><strong class="kpi-value kpi-product" id="bestProduct"></strong><span class="pill">Top #1</span></div><div class="kpi-note" id="bestProductQuantity"></div></article>
+      <article class="card kpi"><span class="kpi-label">YÊU CẦU BÁO GIÁ (RFQ)</span><div class="kpi-value-row"><strong class="kpi-value" id="pendingRfqs"></strong><span class="pill pill-warning">Cần xử lý</span></div><div class="kpi-note">Cam kết phản hồi &lt; 24h</div></article>
+    </section>
+    <section class="middle-grid">
+      <article class="card panel">
+        <div class="panel-head"><div><h2>Biểu đồ doanh thu năm 2026</h2><p class="panel-subtitle">Doanh thu theo tháng (triệu đồng)</p></div><div class="year-total">Tổng năm<strong id="yearTotal"></strong></div></div>
+        <div class="chart" id="revenueChart" role="img" aria-label="Biểu đồ doanh thu 12 tháng năm 2026"></div>
+      </article>
+      <article class="card panel" id="recent-rfqs">
+        <div class="panel-head"><div><h2>Yêu cầu báo giá gần đây</h2><p class="panel-subtitle">5 yêu cầu cần theo dõi</p></div></div>
+        <div class="orders-wrap"><table class="rfq-table"><thead><tr><th>MÃ RFQ</th><th>KHÁCH HÀNG</th><th>SẢN PHẨM</th><th>TRẠNG THÁI</th></tr></thead><tbody id="rfqRows"></tbody></table></div>
+        <a class="all-link" href="supplier-dashboard.html">Xem tất cả RFQ →</a>
+      </article>
+    </section>
+    <section class="card panel orders-section" id="production-orders">
+      <div class="panel-head"><div><h2>Quản lý đơn hàng sản xuất hàng loạt</h2><p class="panel-subtitle">Preflight file in và theo dõi tiến độ tại xưởng.</p></div></div>
+      <div class="orders-toolbar">
+        <label class="sr-only" for="statusFilter">Lọc trạng thái</label>
+        <select class="order-filter" id="statusFilter"><option value="">Lọc trạng thái: Tất cả</option><option>Chờ duyệt file</option><option>Kiểm tra CMYK</option><option>Đã duyệt file</option><option>Đang sản xuất</option></select>
+        <button class="button button-kraft" type="button" id="approveSelected">Duyệt hàng loạt</button>
+      </div>
+      <div class="orders-wrap"><table class="orders-table">
+        <thead><tr><th class="check-cell"><input id="selectAll" type="checkbox" aria-label="Chọn tất cả đơn"></th><th>MÃ ĐƠN &amp; NGÀY ĐẶT</th><th>KHÁCH HÀNG DOANH NGHIỆP</th><th>QUY CÁCH SẢN PHẨM &amp; GIA CÔNG</th><th>TỔNG GIÁ TRỊ</th><th>TRẠNG THÁI XƯỞNG</th><th>THAO TÁC</th></tr></thead>
+        <tbody id="orderRows"></tbody>
+      </table></div>
+    </section>
+    <section class="card panel orders-section" id="sandboxFileReview" hidden>
+      <div class="panel-head"><div><h2>Đơn sandbox chờ duyệt file in</h2><p class="panel-subtitle">Chỉ file đạt preflight mô phỏng mới được chuyển sang sản xuất.</p></div></div>
+      <div id="sandboxFileReviewList" class="dashboard-card-list"></div>
+    </section>
+    <section class="card panel orders-section" id="members">
+      <div class="panel-head"><div><h2>Quản lý Thành viên &amp; Nhà cung ứng</h2><p>Danh sách tài khoản khách hàng và nhà cung ứng.</p></div><strong class="member-count" id="memberCount" aria-live="polite"></strong></div>
+      <div class="orders-wrap"><table class="orders-table">
+        <thead><tr><th>ID</th><th>Họ tên / Doanh nghiệp</th><th>Vai trò</th><th>Email</th><th>SĐT</th><th>Mật khẩu hiện tại</th><th>Thao tác</th></tr></thead>
+        <tbody id="memberRows"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="footer-grid">
+        <section class="footer-column footer-company" aria-label="Thông tin E-PACK">
+          <a class="brand-logo" href="index.html" aria-label="E-PACK, về trang chủ"><img class="brand-logo-image" src="img/logo.jpg" alt=""></a>
+          <ul class="footer-contact">
+            <li><span aria-hidden="true">♙</span><span>Người đại diện: Nguyễn Văn A</span></li>
+            <li><span aria-hidden="true">▤</span><span>Công ty TNHH Thương mại E-PACK Việt Nam</span></li>
+            <li><span aria-hidden="true">☎</span><a href="tel:19006868">1900 6868</a></li>
+            <li><span aria-hidden="true">✉</span><a href="mailto:contact@epack.vn">contact@epack.vn</a></li>
+          </ul>
+        </section>
+        <nav class="footer-column" aria-label="Điều hướng nhanh">
+          <h2>Điều hướng nhanh</h2>
+          <a href="buyer-dashboard.html">Bảng điều khiển</a>
+          <a href="buyer-dashboard.html#buyer-orders">Đơn hàng của tôi</a>
+          <a href="buyer-dashboard.html#buyer-rfqs">Yêu cầu báo giá (RFQ)</a>
+          <a href="product-detail.html?id=box-1&amp;studio=1">Báo giá nhanh / Thiết kế từ đầu</a>
+        </nav>
+        <nav class="footer-column" aria-label="Danh mục và pháp lý">
+          <h2>Danh mục &amp; Pháp lý</h2>
+          <a href="index.html">Trang chủ</a>
+          <a href="category.html">Thư viện mẫu bao bì</a>
+          <a class="footer-link-featured" href="privacy-policy.html">Chính sách bảo mật</a>
+          <a href="terms-of-service.html">Điều khoản dịch vụ</a>
+        </nav>
+        <section class="footer-column footer-newsletter">
+          <h2>Đăng ký nhận tin ưu đãi</h2>
+          <form class="newsletter-form" id="newsletterForm">
+            <label class="sr-only" for="newsletterEmail">Địa chỉ email</label>
+            <input id="newsletterEmail" type="email" placeholder="Email của bạn" autocomplete="email" required>
+            <button type="submit" aria-label="Đăng ký nhận tin">→</button>
+          </form>
+          <p class="newsletter-status" data-newsletter-status aria-live="polite"></p>
+          <h3>Phương thức thanh toán</h3>
+          <div class="payment-badges" aria-label="VISA, Mastercard, JCB và chuyển khoản B2B">
+            <span>VISA</span><span class="payment-mastercard"><i></i>Mastercard</span><span>JCB</span><span>Chuyển khoản B2B</span>
+          </div>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 E-PACK Vietnam. All rights reserved.</span>
+        <nav aria-label="Liên kết pháp lý"><a href="privacy-policy.html">Chính sách bảo mật</a><span aria-hidden="true">•</span><a href="terms-of-service.html">Điều khoản sử dụng</a></nav>
+      </div>
+    </div>
+  </footer>
+  <div id="noticeRegion" aria-live="polite"></div>
+  <script src="js/store.js"></script>
+  <script src="js/apiService.js"></script>
+  <script>
+    document.addEventListener('submit',event=>{
+      const form=event.target.closest('#newsletterForm');
+      if(!form)return;
+      event.preventDefault();
+      form.parentElement.querySelector('[data-newsletter-status]').textContent='Cảm ơn bạn đã đăng ký!';
+      form.reset();
+    });
+    (function(){
+      if(window.EPackMockDb.getSession()?.role!=='Admin')return;
+      const api=window.EPackApiService;
+      const users=window.EPackMockDb;
+      const auth=window.EPackBusinessRules.auth;
+      const $=id=>document.getElementById(id);
+      const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const money=value=>`${Math.round(Number(value)||0).toLocaleString('vi-VN')} ₫`;
+      const selectedIds=new Set();
+      let dashboardData;
+      function notify(message,isError=false){
+        const notice=document.createElement('div');
+        notice.className='notice';
+        notice.textContent=message;
+        if(isError)notice.style.background='var(--color-error)';
+        $('noticeRegion').append(notice);
+        window.setTimeout(()=>notice.remove(),3500);
+      }
+      function renderKpis(){
+        const {kpis}=dashboardData;
+        $('kpiRevenue').textContent=money(kpis.monthlyRevenue);
+        $('revenueChange').textContent=`+${kpis.revenueChange}%`;
+        $('revenueCompare').textContent=`So với ${money(kpis.previousRevenue)} tháng trước`;
+        $('kpiOrders').textContent=`${kpis.newOrders} đơn`;
+        $('productionQuantity').textContent=`Tổng sản lượng ${kpis.productionQuantity.toLocaleString('vi-VN')} sản phẩm`;
+        $('bestProduct').textContent=kpis.bestProduct;
+        $('bestProductQuantity').textContent=`${kpis.bestProductQuantity.toLocaleString('vi-VN')} cái đã xuất xưởng`;
+        $('pendingRfqs').textContent=`${kpis.pendingRfqs} chờ duyệt`;
+      }
+      function renderChart(){
+        const values=dashboardData.monthlyRevenue;
+        const max=Math.max(...values);
+        $('yearTotal').textContent=`${values.reduce((sum,value)=>sum+value,0)} Triệu`;
+        $('revenueChart').innerHTML=values.map((value,index)=>`<div class="chart-month" aria-label="Tháng ${index+1}: ${value} triệu"><div class="chart-bar-wrap"><i class="chart-bar${value<10?' low':''}" style="height:${Math.max(4,value/max*100)}%"></i></div><span>T${index+1}</span></div>`).join('');
+      }
+      function renderRfqs(){
+        $('rfqRows').innerHTML=dashboardData.rfqs.map(rfq=>`<tr data-searchable="${escape(`${rfq.id} ${rfq.customer} ${rfq.product}`.toLocaleLowerCase('vi'))}"><td class="rfq-code">#${escape(rfq.id)}</td><td>${escape(rfq.customer)}</td><td>${escape(rfq.product)}</td><td><span class="status" data-status="${escape(rfq.status)}">${escape(rfq.status)}</span></td></tr>`).join('');
+      }
+      function renderOrders(){
+        const selectedFilter=$('statusFilter').value;
+        const query=$('quickSearch').value.trim().toLocaleLowerCase('vi');
+        const orders=dashboardData.productionOrders.filter(order=>
+          (!selectedFilter||order.status===selectedFilter)&&
+          (!query||`${order.id} ${order.customer} ${order.product}`.toLocaleLowerCase('vi').includes(query))
+        );
+        $('orderRows').innerHTML=orders.map(order=>`<tr data-order-row="${escape(order.id)}">
+          <td class="check-cell"><input class="order-check" type="checkbox" value="${escape(order.id)}" aria-label="Chọn đơn ${escape(order.id)}"${selectedIds.has(order.id)?' checked':''}></td>
+          <td><span class="order-number">${escape(order.id)}</span><span class="subtext">${escape(order.date)}</span></td>
+          <td>${escape(order.customer)}</td>
+          <td><strong>${escape(order.product)}</strong><span class="subtext spec">${escape(order.specs)} · ${Number(order.quantity).toLocaleString('vi-VN')} sản phẩm</span></td>
+          <td class="amount">${money(order.total)}</td>
+          <td><span class="status" data-status="${escape(order.status)}">${escape(order.status)}</span></td>
+          <td><div class="row-actions"><button type="button" data-action="file" data-id="${escape(order.id)}">Xem file in</button><button type="button" class="cmyk" data-action="cmyk" data-id="${escape(order.id)}">Kiểm tra CMYK</button><button type="button" data-action="detail" data-id="${escape(order.id)}">Chi tiết</button></div></td>
+        </tr>`).join('')||'<tr><td class="empty-row" colspan="7">Không có đơn hàng phù hợp.</td></tr>';
+        $('selectAll').checked=orders.length>0&&orders.every(order=>selectedIds.has(order.id));
+        $('selectAll').indeterminate=orders.some(order=>selectedIds.has(order.id))&&!$('selectAll').checked;
+      }
+      function renderMembers(){
+        const members=users.getUsers();
+        $('memberCount').textContent=`Số lượng thành viên: ${members.length}`;
+        $('memberRows').innerHTML=members.map(member=>`<tr>
+          <td>${escape(member.id)}</td><td><strong>${escape(member.fullName)}</strong>${member.businessInfo?.strengths?`<span class="subtext">${escape(member.businessInfo.strengths)}</span>`:''}</td>
+          <td>${member.role==='Supplier'?'Nhà cung ứng':'Cá nhân'}</td><td>${escape(member.email)}</td><td>${escape(member.phone)}</td>
+          <td class="member-password">${escape(member.password)}</td>
+          <td><div class="member-actions"><button type="button" data-reset-member="${escape(member.id)}">🔑 Reset mật khẩu</button><button type="button" data-delete-member="${escape(member.id)}">🗑️ Xóa thành viên</button></div></td>
+        </tr>`).join('')||'<tr><td class="empty-row" colspan="7">Chưa có thành viên đăng ký.</td></tr>';
+      }
+      function selectedOrderIds(){return [...selectedIds];}
+      function refresh(){dashboardData=api.getAdminDashboardData();renderKpis();renderChart();renderRfqs();renderOrders();}
+      $('statusFilter').addEventListener('change',renderOrders);
+      $('quickSearch').addEventListener('input',()=>{
+        renderOrders();
+        const query=$('quickSearch').value.trim().toLocaleLowerCase('vi');
+        document.querySelectorAll('#rfqRows tr').forEach(row=>{row.hidden=Boolean(query)&&!row.dataset.searchable.includes(query);});
+      });
+      $('selectAll').addEventListener('change',event=>{
+        document.querySelectorAll('.order-check').forEach(input=>{
+          input.checked=event.currentTarget.checked;
+          if(input.checked)selectedIds.add(input.value);else selectedIds.delete(input.value);
+        });
+      });
+      $('orderRows').addEventListener('change',event=>{
+        if(!event.target.matches('.order-check'))return;
+        if(event.target.checked)selectedIds.add(event.target.value);else selectedIds.delete(event.target.value);
+        renderOrders();
+      });
+      $('approveSelected').addEventListener('click',()=>{
+        try{
+          const updated=api.approveProductionOrders(selectedOrderIds());
+          updated.forEach(order=>selectedIds.delete(order.id));
+          refresh();
+          notify(`Đã duyệt ${updated.length} đơn hàng.`);
+        }catch(error){notify(error.message,true);}
+      });
+      $('orderRows').addEventListener('click',event=>{
+        const action=event.target.closest('[data-action]');
+        if(!action)return;
+        const order=dashboardData.productionOrders.find(item=>item.id===action.dataset.id);
+        if(action.dataset.action==='cmyk')notify(`Đã mở yêu cầu kiểm tra CMYK cho đơn ${order.id}.`);
+        else if(action.dataset.action==='file')notify(`Đang mở file in của đơn ${order.id}.`);
+        else notify(`${order.id} · ${order.product} · ${money(order.total)}.`);
+      });
+      $('memberRows').addEventListener('click',event=>{
+        const reset=event.target.closest('[data-reset-member]');
+        const remove=event.target.closest('[data-delete-member]');
+        try{
+          if(reset&&window.confirm('Đưa mật khẩu thành viên về mặc định 123456?')){
+            auth.resetPassword(users,reset.dataset.resetMember);
+            renderMembers();
+            notify('Đã reset mật khẩu về 123456.');
+          }
+          if(remove&&window.confirm('Bạn có chắc muốn xóa hẳn thành viên này?')){
+            users.deleteUser(remove.dataset.deleteMember);
+            renderMembers();
+            notify('Đã xóa thành viên.');
+          }
+        }catch(error){notify(error.message,true);}
+      });
+      $('exportReport').addEventListener('click',()=>{
+        const rows=[['Mã đơn','Ngày đặt','Khách hàng','Sản phẩm','Thông số','Số lượng','Tổng giá trị','Trạng thái'],...dashboardData.productionOrders.map(order=>[order.id,order.date,order.customer,order.product,order.specs,order.quantity,order.total,order.status])];
+        const csv='\uFEFF'+rows.map(row=>row.map(value=>`"${String(value).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+        const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+        const link=document.createElement('a');
+        link.href=url;link.download='e-pack-bao-cao-thang-12-2026.csv';link.click();URL.revokeObjectURL(url);
+        notify('Đã xuất báo cáo dạng CSV tương thích Excel.');
+      });
+      window.addEventListener('epack:store-change',event=>{if(event.detail?.key==='workflow')refresh();});
+      window.addEventListener('epack:users-change',renderMembers);
+      refresh();
+      renderMembers();
+    })();
+  </script>
+  <script>
+    (function(){
+      const section=document.getElementById('sandboxFileReview');
+      const list=document.getElementById('sandboxFileReviewList');
+      const api=window.EPackApiService;
+      const auth=window.EPackBusinessRules.auth;
+      const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const money=value=>`${Math.round(Number(value)||0).toLocaleString('vi-VN')} ₫`;
+      if(window.EPackMockDb.getSession()?.role!=='Admin')return;
+      auth.requireRole(window.EPackMockDb.getSession(),['Admin']);
+      function render(){
+        const orders=api.getOrders('admin').filter(order=>order.status==='FILE_REVIEW');
+        section.hidden=false;
+        list.innerHTML=orders.map(order=>`<article class="dashboard-card"><div class="dashboard-card-head"><div><span class="muted small">${escape(order.id)}</span><h3>${escape(order.productName)}</h3></div><strong>${money(order.totalAmount??order.total)}</strong></div><p>${escape(order.artworkFileName||'Chưa đính kèm artwork')}</p>${order.artworkFileName?`<button class="button button-kraft" type="button" data-approve-mock-artwork="${escape(order.id)}">Duyệt file đạt chuẩn → Sản xuất</button>`:'<p class="muted small">Cần có file artwork trước khi duyệt.</p>'}</article>`).join('')||'<div class="empty-state">Không có đơn sandbox đang chờ duyệt file.</div>';
+      }
+      list.addEventListener('click',event=>{
+        const button=event.target.closest('[data-approve-mock-artwork]');
+        if(!button)return;
+        try{
+          const order=api.getOrderById(button.dataset.approveMockArtwork)||window.EPackStore.getOrderById(button.dataset.approveMockArtwork);
+          if(!order)throw new Error('Không tìm thấy đơn hàng.');
+          api.approveOrderArtwork(order.id,{name:order.artworkFileName,colorMode:'CMYK',bleedMm:3});
+          render();
+          const notice=document.createElement('div');
+          notice.className='notice';
+          notice.textContent=`Đơn ${order.id} đã đạt preflight mô phỏng và chuyển sang sản xuất.`;
+          document.getElementById('noticeRegion').append(notice);
+          window.setTimeout(()=>notice.remove(),3500);
+        }catch(error){
+          const notice=document.createElement('div');
+          notice.className='notice';
+          notice.textContent=error.message;
+          notice.style.background='var(--color-error)';
+          document.getElementById('noticeRegion').append(notice);
+          window.setTimeout(()=>notice.remove(),3500);
+        }
+      });
+      window.addEventListener('epack:store-change',event=>{if(event.detail?.key==='workflow')render();});
+      render();
+    })();
+  </script>
+</body>
+</html>
