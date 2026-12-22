@@ -6,11 +6,11 @@
 
 
 [![UEH University](https://img.shields.io/badge/University-UEH-005F69)](https://ueh.edu.vn)
+[![Demo](https://img.shields.io/badge/Demo-GitHub-181717?logo=github)](https://github.com/Team1-Ecomerce/Nhom1-PTUDTMDT/tree/main)
 
 Đại học Kinh tế Thành phố Hồ Chí Minh (UEH)  
 Course: Phát triển ứng dụng thương mại điện tử  
-Class ID: 26C3INF50902701  
-Demo: [Nhom1-PTUDTMDT](https://github.com/Team1-Ecomerce/Nhom1-PTUDTMDT/tree/main)
+Class ID: 26C3INF50902701
 \---
 
 
